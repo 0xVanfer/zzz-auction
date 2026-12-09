@@ -1,0 +1,3328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>绝区零 · 拍卖大亨助手</title>
+<style>
+:root {
+  --bg: #0d0d12;
+  --panel: #171720;
+  --panel-2: #1e1e29;
+  --border: #2c2c3a;
+  --text: #eaeaf2;
+  --muted: #9292a4;
+  --accent: #f2d451;
+  --accent-soft: rgba(242, 212, 81, .12);
+  --blue: #8aa0ff;
+  --warn: #f0a35e;
+  --bad: #f07178;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+header {
+  padding: 6px 14px 5px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+h1 { margin: 0; font-size: 15px; letter-spacing: .5px; }
+h1 span { color: var(--accent); }
+.sub { color: var(--muted); font-size: 11px; }
+.tabs { display: flex; gap: 4px; padding: 0 14px; border-bottom: 1px solid var(--border); }
+.tab-btn {
+  background: transparent; border: 1px solid transparent; border-bottom: none;
+  color: var(--muted); padding: 5px 12px; cursor: pointer; border-radius: 7px 7px 0 0;
+  font: inherit; font-size: 13px;
+}
+.tab-btn:hover { color: var(--text); background: var(--panel); }
+.tab-btn.active { color: var(--accent); background: var(--panel); border-color: var(--border); }
+main { padding: 8px 14px 16px; max-width: 1400px; margin: 0 auto; }
+section[hidden] { display: none; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; }
+.dev-banner {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 0 0 8px; padding: 6px 10px;
+  border: 1px solid rgba(240, 163, 94, .5); border-left: 4px solid var(--warn);
+  background: rgba(240, 163, 94, .1); border-radius: 7px;
+  font-size: 12px; line-height: 1.45; color: #f6d3ad;
+}
+.dev-banner .tag { flex: none; font-weight: 600; color: var(--warn); }
+.dev-banner .txt { flex: 1; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.panel h2 { margin: 0; font-size: 13px; color: var(--accent); }
+.panel h3 { margin: 0 0 5px; font-size: 12px; color: var(--blue); }
+p { margin: 0 0 5px; }
+.note { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.note b { color: var(--warn); font-weight: 500; }
+label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+input, select, textarea, button {
+  font: inherit; color: var(--text); background: var(--panel-2);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); color: #171720; border-color: var(--accent); font-weight: 600; }
+button.primary:hover { filter: brightness(1.08); }
+button.ghost:hover { border-color: var(--accent); color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 500; font-size: 11px; }
+td.num { font-variant-numeric: tabular-nums; }
+tr.best td { background: var(--accent-soft); }
+tr.best td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.filter-group { margin-bottom: 9px; }
+.filter-group > .flabel { color: var(--blue); font-size: 11px; margin-bottom: 4px; }
+.filter-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.fbtn {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--muted); padding: 5px 10px; font-size: 12px; line-height: 1;
+}
+.fbtn:hover { border-color: var(--blue); color: var(--text); }
+.fbtn.on { background: var(--accent); color: #171720; border-color: var(--accent); font-weight: 600; }
+.fbtn.q-all.on { background: var(--accent); color: #171720; }
+.fbtn.q-C.on { background: #4aa676; border-color: #4aa676; color: #fff; }
+.fbtn.q-B.on { background: #6f8fe0; border-color: #6f8fe0; color: #fff; }
+.fbtn.q-A.on { background: #a878d8; border-color: #a878d8; color: #fff; }
+.fbtn.q-S.on { background: #e0c04a; border-color: #e0c04a; color: #171720; }
+.fbtn.q-Z.on { background: #dc6158; border-color: #dc6158; color: #fff; }
+.shape-btn { display: grid; grid-template-columns: repeat(4, 5px); grid-auto-rows: 5px; gap: 1.5px; padding: 6px; }
+.shape-btn i { width: 5px; height: 5px; background: #3a3a48; border-radius: 1px; }
+.shape-btn i.f { background: currentColor; }
+.shape-btn.all { display: block; padding: 5px 10px; font-weight: 700; font-size: 12px; }
+.fbtn.shape-btn.on { background: var(--panel-2); border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.filter-bar { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.filter-summary { color: var(--muted); font-size: 11px; margin-top: 6px; }
+.filter-summary b { color: var(--accent); }
+.table-wrap { max-height: 52vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.table-wrap th { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--blue); font-size: 11px; }
+
+/* 计算器单列上下结构 */
+.calc-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: start; }
+.calc-block { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.field { margin-bottom: 5px; max-width: 320px; }
+.field input, .field select { width: 100%; padding: 4px 7px; font-size: 13px; }
+.field-row { display: flex; align-items: center; gap: 6px; }
+.field-row input { flex: 1; min-width: 0; }
+.field-row button { flex: none; padding: 4px 10px; font-size: 12px; white-space: nowrap; }
+.mode-switch { display: flex; gap: 0; }
+.mode-btn { background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+  padding: 4px 12px; font-size: 12px; cursor: pointer; }
+.mode-btn:first-child { border-radius: 6px 0 0 6px; }
+.mode-btn:last-child { border-radius: 0 6px 6px 0; border-left: none; }
+.mode-btn.on { background: var(--accent); color: #171720; border-color: var(--accent); font-weight: 600; }
+.check-field { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); margin: 5px 0; }
+.check-field input { width: auto; }
+.about-author { display: flex; gap: 4px 26px; flex-wrap: wrap; margin: 2px 0 7px; }
+.about-author > div { display: flex; align-items: baseline; gap: 8px; }
+.about-key { color: var(--muted); font-size: 11px; }
+.about-val { color: var(--text); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.about-rank { margin: 4px 0 6px; }
+.cell-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; max-width: min(560px, 100%); }
+.cell { aspect-ratio: 1; padding: 0; font-size: 8px; border-radius: 2px; background: var(--panel); color: var(--muted); border: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.cell.before { background: #2a2a1d; color: var(--accent); border-color: #5a5220; }
+.cell.selected { background: var(--accent); color: #171720; border-color: var(--accent); font-weight: 700; }
+.cell:hover { border-color: var(--blue); }
+.stat { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 8px; }
+.stat div { min-width: 80px; flex: 1; }
+.stat .k { color: var(--muted); font-size: 10px; }
+.stat .v { font-size: 15px; font-variant-numeric: tabular-nums; }
+.stat .v.hl { color: var(--accent); }
+.result-scroll { max-height: 280px; overflow: auto; border: 1px solid var(--border); border-radius: 7px; }
+table.compact { font-size: 11px; }
+table.compact th, table.compact td { padding: 5px 8px; white-space: nowrap; }
+.all-scroll { max-height: 180px; overflow: auto; margin-top: 6px; border: 1px solid var(--border); border-radius: 7px; }
+
+/* 箱体标记 */
+.assist-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; max-width: min(620px, 100%); position: relative; }
+.wcell { aspect-ratio: 1; padding: 0; font-size: 8px; border-radius: 2px; background: var(--panel); color: var(--muted); border: 1px solid var(--border); font-variant-numeric: tabular-nums; touch-action: none; }
+.wcell:hover { border-color: var(--blue); }
+.wcell.preview { box-shadow: inset 0 0 0 2px var(--accent); }
+.toast { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 60;
+  max-width: min(420px, calc(100vw - 24px)); padding: 8px 14px; border-radius: 8px;
+  background: #2a2118; border: 1px solid var(--warn); color: #f6d3ad;
+  font-size: 12px; line-height: 1.5; box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
+.toast[hidden] { display: none; }
+.modal-mask { position: fixed; inset: 0; background: rgba(0, 0, 0, .62); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-mask[hidden] { display: none; }
+.modal-box { background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; width: min(470px, 100%); max-height: 88vh; overflow: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, .5); }
+.modal-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.modal-fields select { width: 100%; }
+.modal-match { background: var(--panel-2); border-radius: 7px; padding: 8px 10px; font-size: 12px; margin-bottom: 10px; }
+.modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+.modal-actions button { flex: 1; }
+.modal-items { display: flex; flex-direction: column; gap: 3px; margin: 0 0 10px; max-height: 240px; overflow: auto; }
+.modal-item { display: flex; align-items: center; gap: 6px; width: 100%; padding: 3px 5px; font-size: 11px; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 4px; text-align: left; cursor: pointer; }
+.modal-item:hover { border-color: var(--blue); color: var(--text); }
+.modal-item.on { border-color: var(--accent); background: var(--panel-2); color: var(--text); }
+.modal-item img { width: 22px; height: 22px; border-radius: 3px; flex: none; }
+.modal-item b { color: var(--text); font-weight: 500; }
+/* 区域层：整件物品画成完整的一块，实线表示轮廓固定，虚线表示轮廓未定。
+   每块四周内缩 2px，相邻标记之间留出空隙，避免两件被看成一整块。 */
+.region-layer { position: absolute; left: 2px; top: 2px; width: calc(100% - 4px); height: calc(100% - 4px);
+  box-sizing: border-box; pointer-events: none; z-index: 1; border-radius: 3px;
+  background: #e4e4ec; border: 1.5px solid #d8d8e4; }
+.region-layer.uncertain { border: 1.5px dashed var(--muted); }
+.region-layer.q-C { background: #234b39; border-color: #4aa676; }
+.region-layer.q-B { background: #263457; border-color: #6f8fe0; }
+.region-layer.q-A { background: #3b2a50; border-color: #a878d8; }
+.region-layer.q-S { background: #4d421f; border-color: #e0c04a; }
+.region-layer.q-Z { background: #50272a; border-color: #dc6158; }
+/* 已确定到具体物品的区域用饱和品质色，图标不是正方形时两侧露出的部分与图标底色一致 */
+.region-layer.filled.q-C { background: #2f6b4f; }
+.region-layer.filled.q-B { background: #35508a; }
+.region-layer.filled.q-A { background: #6b3fa0; }
+.region-layer.filled.q-S { background: #8a7326; }
+.region-layer.filled.q-Z { background: #96343a; }
+/* 品类已知但具体物品未定：正中放一个浅色品类图标 */
+.region-cat { position: absolute; width: 60%; height: 60%; object-fit: contain; object-position: center;
+  justify-self: center; align-self: center; pointer-events: none; user-select: none; z-index: 2; opacity: .4; }
+.cat-icon { vertical-align: -2px; margin-right: 4px; opacity: .92; flex: none; }
+/* 物品图标与区域层同样内缩，贴边时不会压到相邻标记的空隙里 */
+.region-icon { position: absolute; left: 2px; top: 2px; width: calc(100% - 4px); height: calc(100% - 4px);
+  object-fit: contain; object-position: center; pointer-events: none; user-select: none; z-index: 2; }
+
+/* 估值辅助 */
+.assist-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: 14px; align-items: start; }
+/* 宽屏：左栏箱体在上汇总在下，右栏统计表；单栏：箱体、汇总、统计表依次排 */
+.box-panel { grid-column: 1; grid-row: 1; }
+.summary-wrap { grid-column: 1; grid-row: 2; min-width: 0; }
+.stat-panel { grid-column: 2; grid-row: 1 / span 2; }
+.summary-wrap .assist-summary { margin-top: 0; padding-top: 0; border-top: none; }
+@media (max-width: 1100px) {
+  /* 单栏轨道的最小值必须是 0：否则统计表行的最小宽度会把整栏撑宽，箱体网格跟着被挤出屏幕 */
+  .assist-layout { grid-template-columns: minmax(0, 1fr); }
+  .box-panel, .stat-panel, .summary-wrap { grid-column: 1; grid-row: auto; }
+}
+.assist-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+.batch-bar { margin-top: 8px; padding: 6px 9px; border: 1px solid var(--accent);
+  border-radius: 7px; background: rgba(242, 212, 81, .07); }
+.batch-bar[hidden] { display: none; }
+.batch-tip { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; line-height: 1.45; }
+/* 控件在窄屏下允许换行：下拉列表要能溢出模式条，容器内滚动会把它裁掉 */
+.batch-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.batch-controls label { display: flex; align-items: center; gap: 4px; margin: 0;
+  font-size: 11px; color: var(--muted); white-space: nowrap; flex: none; }
+.batch-controls select { padding: 3px 6px; font-size: 12px; flex: none; }
+.batch-controls button { padding: 4px 10px; font-size: 12px; white-space: nowrap; flex: none; }
+.assist-toolbar button { padding: 5px 10px; font-size: 12px; }
+.stat-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 8px; align-items: end; margin-bottom: 12px; }
+.stat-add label { margin-bottom: 4px; }
+.stat-add select { width: 100%; }
+.stat-add button { height: 32px; white-space: nowrap; }
+.stat-list { display: flex; flex-direction: column; gap: 6px; }
+.stat-group-title { display: flex; align-items: center; gap: 8px; color: var(--blue); font-size: 11px; font-weight: 600; margin-top: 2px; }
+.stat-group-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+/* 统计表：每行一个种类，单行高度，种类、件数、总价值、平均单价、总占格数、删除六列。
+   种类、件数、总占格数只需要窄栏，数值输入框给宽一些 */
+.stat-row { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, .75fr) minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, .95fr) 24px;
+  gap: 6px; align-items: center; padding: 4px 7px; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--panel-2); }
+.stat-head { background: transparent; border-color: transparent; padding-bottom: 0;
+  font-size: 10px; color: var(--muted); }
+.stat-head > div { white-space: nowrap; }
+.sc-kind { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.stat-kind { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.stat-per { display: flex; align-items: center; gap: 3px; flex: none; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.stat-per input { width: 34px; padding: 2px 4px; font-size: 11px; }
+.sc-cell { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.sc-cell input { width: 100%; padding: 3px 5px; font-size: 12px; }
+/* 自动推算出来的值：显示在输入框里但颜色淡，提示这不是用户填的 */
+.stat-row input.auto { color: var(--muted); }
+/* 输入列下方的反算值不占行高，改成输入框的悬浮提示 */
+.sc-cell > .stat-num { display: none; }
+.sc-cells { flex-direction: row; align-items: center; gap: 5px; }
+.sc-cells > .stat-num { display: block; font-size: 13px; margin-top: 0; }
+.stat-row input::placeholder { color: var(--muted); opacity: 0.7; }
+.stat-num { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--accent); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat-num.blank { color: var(--muted); }
+/* 件数候选下拉：点件数框或右侧箭头展开，不占行高 */
+.sc-count { position: relative; flex-direction: row; align-items: center; gap: 2px; }
+.cnt-caret { flex: none; padding: 3px 5px; font-size: 10px; line-height: 1; color: var(--muted); }
+.cnt-panel { position: fixed; z-index: 30;
+  max-width: 290px; padding: 4px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5); max-height: 190px; overflow-y: auto; }
+.cnt-panel[hidden] { display: none; }
+.cnt-auto { display: block; width: 100%; margin-bottom: 3px; padding: 3px 6px; font-size: 11px; text-align: left; color: var(--muted); }
+.cnt-auto.on { color: var(--accent); border-color: var(--accent); }
+.cnt-empty { padding: 4px 6px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+.cnt-opt { display: flex; align-items: center; gap: 6px; padding: 2px 3px; border-radius: 4px; }
+.cnt-opt:hover { background: var(--panel-2); }
+.cnt-pick { flex: none; min-width: 30px; padding: 2px 6px; font-size: 11px; }
+.cnt-opt.on .cnt-pick { background: var(--accent); color: #171720; border-color: var(--accent); font-weight: 700; }
+.cnt-meta { flex: 1; min-width: 0; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnt-x { flex: none; padding: 1px 6px; font-size: 10px; line-height: 1.3; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 4px; }
+.cnt-x:hover { color: var(--bad); border-color: var(--bad); }
+.cnt-x:disabled { opacity: .35; cursor: default; }
+.cnt-opt.off .cnt-pick { text-decoration: line-through; opacity: .45; }
+.cnt-opt.off .cnt-meta { opacity: .6; }
+/* 带图标的下拉：原生 select 的选项里放不了图标，这里造一个等价的，原生 select 隐藏留作值载体 */
+.dd { position: relative; min-width: 0; }
+.dd-btn { display: flex; align-items: center; gap: 4px; width: 100%; padding: 4px 7px; font-size: 13px; text-align: left; }
+.dd-btn::after { content: '▾'; margin-left: auto; color: var(--muted); font-size: 10px; }
+.dd-btn .cat-icon { margin-right: 0; }
+.dd-list { position: fixed; z-index: 30; max-height: 220px; overflow-y: auto;
+  padding: 3px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+.dd-list[hidden] { display: none; }
+.dd-opt { display: flex; align-items: center; gap: 5px; width: 100%; padding: 4px 6px; font-size: 12px;
+  color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 4px; text-align: left; }
+.dd-opt:hover { border-color: var(--blue); }
+.dd-opt.on { border-color: var(--accent); background: var(--accent-soft); }
+.dd-opt .cat-icon { margin-right: 0; }
+.stat-empty { padding: 18px 12px; text-align: center; color: var(--muted); font-size: 12px; border: 1px dashed var(--border); border-radius: 8px; }
+.mini-del { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 3px 7px; font-size: 10px; border-radius: 4px; }
+.mini-del:hover { color: var(--bad); border-color: var(--bad); }
+.assist-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.assist-summary > div { min-width: 0; padding: 5px 7px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; }
+.assist-summary > div.global { grid-column: 1 / -1; background: var(--panel-2); border-color: var(--accent); }
+.assist-summary .k { color: var(--muted); font-size: 10px; }
+.assist-summary .v { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.assist-summary .v.hl { color: var(--accent); }
+.assist-warn { color: var(--warn); font-size: 11px; margin-top: 5px; }
+ul { margin: 3px 0 0; padding-left: 16px; color: var(--muted); }
+li { margin-bottom: 1px; }
+
+/* 窄屏：手机浏览器或与游戏同屏的窄条，尽量不上下翻 */
+@media (max-width: 620px) {
+  main { padding: 6px 8px 12px; }
+  header { padding: 5px 8px 4px; }
+  header .sub { display: none; }
+  .tabs { padding: 0 8px; }
+  .tab-btn { padding: 4px 8px; font-size: 12px; }
+  .panel { padding: 7px 8px; margin-bottom: 6px; }
+  .stat-add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stat-add button { height: 28px; }
+  .stat-list { overflow-x: auto; }
+  .stat-row { min-width: 520px; }
+  .modal-fields { grid-template-columns: repeat(2, 1fr); }
+  .stat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .stat div { min-width: 0; }
+  .stat .v { font-size: 14px; }
+  .result-scroll { max-height: 220px; }
+  table.compact { font-size: 10px; }
+  table.compact th, table.compact td { padding: 4px 4px; }
+  .assist-grid { gap: 1px; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>绝区零 · <span>拍卖大亨</span>助手</h1>
+  <div class="sub">3.4 版本「迷宫诡域：拍卖大亨」辅助工具 · 静态页面，图鉴数据从仓库读取且只读展示</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" role="tab" aria-selected="true" data-tab="calc">计算器</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="catalog">藏品图鉴</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="assist">估值辅助</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="settings">设置</button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-tab="about">关于</button>
+</nav>
+
+<main>
+  <section id="tab-catalog" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>藏品图鉴</h2>
+        <div class="assist-toolbar">
+          <button class="ghost" id="exportJson">导出 JSON</button>
+          <button class="ghost" id="exportPackage">导出完整包（含图标）</button>
+          <span class="note" id="exportStatus"></span>
+        </div>
+      </div>
+      <details><summary>导出内容说明</summary>
+        <p class="note" style="margin-top:4px">两个导出都输出全库 355 条，不受筛选影响。JSON 只含品类、品质、仓库占格与价值；完整包额外带全部图标，解压后图标路径与包内数据一致。</p>
+      </details>
+      <p class="note" id="catalogStatus">正在读取图鉴数据…</p>
+      <div class="filter-bar">
+        <div class="filter-group">
+          <div class="flabel">轮廓</div>
+          <div class="filter-row" id="shapeFilters"></div>
+        </div>
+        <div class="filter-group">
+          <div class="flabel">品质</div>
+          <div class="filter-row" id="qualityFilters"></div>
+        </div>
+        <div class="filter-group">
+          <div class="flabel">品类</div>
+          <div class="filter-row" id="categoryFilters"></div>
+        </div>
+        <div class="filter-summary" id="filterSummary"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:9%">图标</th><th style="width:24%">品类</th><th style="width:12%">品质</th><th style="width:18%">占格形状</th><th style="width:26%">价值</th></tr></thead>
+          <tbody id="catalogBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-assist" hidden>
+    <div class="dev-banner" role="status">
+      <span class="tag">开发中</span>
+      <span class="txt">估值辅助的逻辑与计算仍在调整，结果只作参考，不能完全依赖。</span>
+    </div>
+    <div class="assist-layout">
+      <div class="panel box-panel">
+        <div class="panel-head">
+          <h2>箱体标记</h2>
+          <button class="ghost" id="undoRegion">撤销</button>
+          <button class="ghost" id="clearRegions">清空标记</button>
+        </div>
+        <details><summary>操作与匹配规则</summary>
+          <p class="note" style="margin-top:4px">按住一格拖到另一格可框选一件藏品占据的区域，单击只选一格。框选大于一格时轮廓由范围直接固定；只选一格且周围没有标记时，在浮动窗里选择轮廓固定或不固定。轮廓不固定时格子以虚线边框显示。</p>
+          <p class="note">品类、品质、轮廓、价值四项都相同的藏品算作一种。已标记格视为被占，不固定轮廓的线索按周围剩余空间排除放不下的藏品；统计表的件数与占格数同时参与匹配。</p>
+        </details>
+        <div class="assist-grid" id="assistGrid"></div>
+        <div class="assist-toolbar" style="margin-top:8px">
+          <button class="ghost" id="batchToggle">连续标记</button>
+        </div>
+        <div class="batch-bar" id="batchBar" hidden>
+          <span class="batch-tip" id="batchLabel"></span>
+          <div class="batch-controls">
+            <label>品类 <span class="dd" id="batchCategoryDD"></span><select id="batchCategoryValue" hidden></select></label>
+            <label>品质 <select id="batchQualityValue"></select></label>
+            <label>轮廓 <select id="batchShapeValue"></select></label>
+            <button class="ghost" id="batchFixCount" title="把箱体里这个品质、这个品类的标记件数写进统计表">固定数量到统计表</button>
+            <button class="primary" id="batchExit">退出模式</button>
+          </div>
+        </div>
+        <p class="note" id="regionSummary" style="margin-top:8px"></p>
+      </div>
+
+      <div class="summary-wrap">
+        <div class="assist-summary" id="statSummary"></div>
+        <div class="assist-warn" id="statWarn"></div>
+      </div>
+
+      <div class="panel stat-panel">
+        <div class="panel-head">
+          <h2>局内统计表</h2>
+          <span class="note" id="statNote"></span>
+        </div>
+        <p class="note">每行一个种类。填总价值或平均单价后，件数在 1 至 25 内自动反推；点件数框可以挑选候选，也可以排除不可能的候选。</p>
+        <div class="stat-add">
+          <div><label for="statGroup">分组</label><select id="statGroup"></select></div>
+          <div><label for="statValue">种类</label>
+            <span class="dd" id="statValueDD"></span><select id="statValue" hidden></select>
+          </div>
+          <button class="primary" id="statAdd">添加行</button>
+          <button class="ghost" id="statClear">清空</button>
+        </div>
+        <div class="stat-list" id="statBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="modal-mask" id="regionModal" role="dialog" aria-modal="true" aria-labelledby="regionModalTitle" hidden>
+    <div class="modal-box" id="regionModalBox" tabindex="-1">
+      <div class="panel-head">
+        <h2 id="regionModalTitle">单件信息</h2>
+        <button class="mini-del" id="regionClose">取消</button>
+      </div>
+      <p class="note" id="modalPos"></p>
+      <div class="modal-fields" id="modalFields"></div>
+      <div class="modal-match" id="modalMatch"></div>
+      <div class="modal-items" id="modalItems"></div>
+      <div class="field" style="max-width:none">
+        <label for="modalValue">手动价值（0 表示按图鉴区间）</label>
+        <input type="number" id="modalValue" step="any" value="0">
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="regionConfirm">完成</button>
+        <button class="ghost" id="regionDelete">删除标记</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="tab-calc">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>计算器</h2>
+        <div class="mode-switch" id="calcModeSwitch">
+          <button type="button" class="mode-btn on" data-mode="cells">按格数</button>
+          <button type="button" class="mode-btn" data-mode="units">按件数</button>
+        </div>
+        <details><summary>判定说明</summary>
+          <p class="note" style="margin-top:6px">令 T = 候选数量 × V。真实总价值末两位为 00 或 50，所以 T′ 取 50 的倍数。游戏显示的均价是 round(T′ ÷ 数量, 2)，勾选四舍五入时要求反算结果与输入完全相等；取消勾选则允许 0.01 误差。两个标签共用同一个输入值，标签只决定搜索范围：按格数时从点选的末尾被覆盖格搜到 120，未点选时从 90 开始；按件数时搜 1 至 25，点了末尾被覆盖格就按「至少覆盖这么多格」推出件数下限。</p>
+        </details>
+      </div>
+      <div class="calc-layout">
+        <div class="calc-block">
+          <h3>输入</h3>
+          <div class="field">
+            <label for="calcValue" id="calcValueLabel">平均每格价值 V</label>
+            <div class="field-row">
+              <input type="number" id="calcValue" step="any" placeholder="填游戏里显示的均价">
+              <button class="ghost" type="button" id="calcClear">清空</button>
+            </div>
+          </div>
+          <p class="note" id="cellLabel">未选择末尾格子，使用默认起始格数 90。</p>
+        </div>
+        <div class="calc-block">
+          <h3>箱体格子 · 点选末尾被覆盖格</h3>
+          <div class="cell-grid" id="cellGrid"></div>
+          <p class="note" style="margin-top:8px">箱体 12 列 × 10 行共 120 格，从左上到右下编号 1 至 120。格子连续被占据，末尾才是空格。两个标签共用这张图。</p>
+        </div>
+        <div class="calc-block">
+          <h3>结果</h3>
+          <div class="stat">
+            <div><div class="k">搜索范围</div><div class="v" id="statRange">—</div></div>
+            <div><div class="k">通过候选</div><div class="v hl" id="statPassed">—</div></div>
+            <div><div class="k" id="statBestLabel">最优格数</div><div class="v hl" id="statBest">—</div></div>
+            <div><div class="k">估算总价值</div><div class="v" id="statEstimate">—</div></div>
+          </div>
+          <div class="result-scroll">
+            <table class="compact">
+              <thead><tr><th id="colCount">格数</th><th>估算总价 T</th><th>对齐值 T′</th><th>反算均价 V′</th><th>均价误差</th></tr></thead>
+              <tbody id="resultBody"></tbody>
+            </table>
+          </div>
+          <details><summary>查看全部候选（按均价误差排序）</summary>
+            <div class="all-scroll">
+              <table class="compact">
+                <thead><tr><th id="colCountAll">格数</th><th>估算总价 T</th><th>反算均价 V′</th><th>均价误差</th><th>是否通过</th></tr></thead>
+                <tbody id="allBody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>设置</h2></div>
+      <p class="note">改动立即生效，统计表与两个计算器同步重算。</p>
+      <label class="check-field"><input type="checkbox" class="strict-round"> 游戏内均价按四舍五入，反算必须严格相等</label>
+      <p class="note" style="margin:-2px 0 8px 22px">默认关闭，允许反算均价与输入差 0.01；勾选后要求严格相等，游戏显示值有四舍五入时反而可能找不到候选。</p>
+      <label class="check-field"><input type="checkbox" id="autoFill" checked> 自动填充整仓</label>
+      <p class="note" style="margin:-2px 0 8px 22px">开启时下限按填满格 1 到 N 计算，关闭时只要求格数不超过 N。</p>
+      <label class="check-field"><input type="checkbox" id="hideTop" checked> 总价计算器隐藏前 7 行，只看末 3 行</label>
+      <label class="check-field" for="autoFixShape"><input type="checkbox" id="autoFixShape"> 轮廓能确定时自动固定（依据箱体空位与统计表件数）</label>
+    </div>
+  </section>
+
+  <section id="tab-about" hidden>
+    <div class="panel">
+      <div class="panel-head"><h2>关于作者</h2></div>
+      <div class="about-author">
+        <div><span class="about-key">游戏 UID</span><span class="about-val">10136996</span></div>
+        <div><span class="about-key">米游社昵称</span><span class="about-val">烦安抚</span></div>
+      </div>
+      <p class="note">这个页面的估值口径、识别规则和统计表用法，来自我自己玩下来的记录。发现有算错的地方，或者想加什么功能，欢迎在米游社找「烦安抚」留言。带上截图和当时的统计表数字，更容易定位问题。</p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>我对估值信息的优先级</h2></div>
+      <p class="note">同一批线索里，我会先看更能直接约束价格的信息。下面这个顺序是目前的判断，不是固定规则。</p>
+      <table class="about-rank">
+        <thead><tr><th style="width:18%">优先级</th><th>信息</th></tr></thead>
+        <tbody>
+          <tr><td>最高</td><td>单个平均价值</td></tr>
+          <tr><td>次高</td><td>S 级平均价值</td></tr>
+          <tr><td>并列</td><td>两格平均价值、一格平均价值、Z 级平均价值</td></tr>
+          <tr><td>最低</td><td>各类完整信息</td></tr>
+        </tbody>
+      </table>
+      <p class="note">单个平均价值大于 S 级平均价值，大于两格平均价值，等于一格平均价值，等于 Z 级平均价值，大于各类完整信息。其他判断之后再补。</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+const QUALITY_ORDER = ['C', 'B', 'A', 'S', 'Z'];
+const COLS = 12, ROWS = 10;
+let catalog = [];
+const filters = { shape: 'all', quality: 'all', category: 'all' };
+
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!$('#regionModal').hidden) closeRegionModal(true);
+    $$('.tab-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+    });
+    $$('main section').forEach(sec => { sec.hidden = sec.id !== 'tab-' + btn.dataset.tab; });
+  });
+});
+/* 初始化：按当前激活的标签同步一次，避免首屏同时显示多个栏目 */
+(function syncTabs() {
+  const active = $('.tab-btn.active') || $$('.tab-btn')[0];
+  if (!active) return;
+  $$('main section').forEach(sec => { sec.hidden = sec.id !== 'tab-' + active.dataset.tab; });
+})();
+
+/* ---------- 图鉴 ---------- */
+function loadRepoCatalog() {
+  fetch('data/catalog.json').then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(data => {
+      catalog = Array.isArray(data) ? data : [];
+      lowerKinds = null; lowerKindsKey = '';
+      STAT_GROUPS.shape.values = Array.from(new Set(catalog.map(x => {
+        const d = shapeDims(x.shape);
+        return d ? d.w * d.h : 0;
+      }))).filter(v => v > 0).sort((a, b) => a - b).map(String);
+      $('#catalogStatus').textContent = '已从仓库读取 ' + catalog.length + ' 条藏品记录。';
+      setupFilters();
+      renderCatalog();
+      renderRegions();
+    })
+    .catch(err => {
+      $('#catalogStatus').textContent = '仓库数据读取失败（' + (err && err.status ? 'HTTP ' + err.status : '网络或格式错误') + '），无法加载图鉴。';
+      setupFilters();
+      renderCatalog();
+      updateStatTotals();
+    });
+}
+
+/* 统计表输入只接受整数并夹到范围内，避免小数件数进入等式右端把可行问题变成无解 */
+function clampInt(raw, lo, hi) {
+  const v = Math.round(Number(raw));
+  if (!Number.isFinite(v)) return 0;
+  return Math.max(lo, Math.min(hi, v));
+}
+
+let toastTimer = null;
+/* 顶部居中的短提示，用于操作被拒绝时说明原因 */
+function showToast(msg) {
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+}
+
+/* 图鉴里是否存在该形状。物品的朝向是固定的：宽 1 高 2 与宽 2 高 1 是两件不同的东西，
+   框选出来的矩形按宽高严格比对，不做旋转等价。 */
+function shapeInCatalog(w, h) {
+  return catalog.some(x => {
+    const d = shapeDims(x.shape);
+    return d && d.w === w && d.h === h;
+  });
+}
+
+function shapeCells(shape) {
+  const box = document.createElement('span');
+  box.className = 'shape-btn';
+  let w = 4, h = 4;
+  const m = /^(\d+)x(\d+)/.exec(shape || '');
+  if (m) { w = Math.min(4, Number(m[1])); h = Math.min(4, Number(m[2])); }
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const i = document.createElement('i');
+      if (c < w && r < h) i.className = 'f';
+      box.appendChild(i);
+    }
+  }
+  return box;
+}
+
+function setupFilters() {
+  const shapeBox = $('#shapeFilters');
+  const qualityBox = $('#qualityFilters');
+  const categoryBox = $('#categoryFilters');
+  shapeBox.innerHTML = ''; qualityBox.innerHTML = ''; categoryBox.innerHTML = '';
+
+  const allShape = document.createElement('button');
+  allShape.className = 'fbtn shape-btn all' + (filters.shape === 'all' ? ' on' : '');
+  allShape.textContent = 'ALL';
+  allShape.addEventListener('click', () => { filters.shape = 'all'; setupFilters(); renderCatalog(); });
+  shapeBox.appendChild(allShape);
+  const shapes = [...new Set(catalog.map(r => r.shape).filter(Boolean))].sort((a, b) => {
+    const pa = /^(\d+)x(\d+)/.exec(a), pb = /^(\d+)x(\d+)/.exec(b);
+    const aa = pa ? Number(pa[1]) * Number(pa[2]) : 0, bb = pb ? Number(pb[1]) * Number(pb[2]) : 0;
+    return aa - bb || a.localeCompare(b);
+  });
+  shapes.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'fbtn shape-btn' + (filters.shape === s ? ' on' : '');
+    b.title = s;
+    const cellBox = shapeCells(s);
+    while (cellBox.firstChild) b.appendChild(cellBox.firstChild);
+    b.addEventListener('click', () => { filters.shape = filters.shape === s ? 'all' : s; setupFilters(); renderCatalog(); });
+    shapeBox.appendChild(b);
+  });
+
+  [['all', '全部'], ...QUALITY_ORDER.map(q => [q, q])].forEach(([q, label]) => {
+    const b = document.createElement('button');
+    b.className = 'fbtn q-' + q + (filters.quality === q ? ' on' : '');
+    b.textContent = label;
+    b.addEventListener('click', () => { filters.quality = filters.quality === q ? 'all' : q; setupFilters(); renderCatalog(); });
+    qualityBox.appendChild(b);
+  });
+
+  const cats = [...new Set(catalog.map(r => r.category).filter(Boolean))].sort();
+  [['all', '全部'], ...cats.map(c => [c, c])].forEach(([c, label]) => {
+    const b = document.createElement('button');
+    b.className = 'fbtn cat-btn' + (filters.category === c ? ' on' : '');
+    b.textContent = '';
+    if (c === 'all') b.appendChild(document.createTextNode(label));
+    else appendCategoryLabel(b, label, 14);
+    b.addEventListener('click', () => { filters.category = filters.category === c ? 'all' : c; setupFilters(); renderCatalog(); });
+    categoryBox.appendChild(b);
+  });
+}
+
+function filteredCatalog() {
+  return catalog.filter(r =>
+    (filters.shape === 'all' || r.shape === filters.shape) &&
+    (filters.quality === 'all' || r.quality === filters.quality) &&
+    (filters.category === 'all' || r.category === filters.category)
+  );
+}
+
+function renderCatalog() {
+  const body = $('#catalogBody');
+  body.innerHTML = '';
+  const visible = filteredCatalog();
+  $('#filterSummary').innerHTML = '当前显示 <b>' + visible.length + '</b> / ' + catalog.length + ' 条';
+  visible.forEach((item) => {
+    const tr = document.createElement('tr');
+    const iconTd = document.createElement('td');
+    if (item.icon) {
+      const img = document.createElement('img');
+      img.src = item.icon; img.width = 44; img.height = 44;
+      img.alt = item.category + ' ' + item.quality + ' ' + item.shape;
+      img.style.borderRadius = '5px'; img.style.display = 'block';
+      iconTd.appendChild(img);
+    }
+    tr.appendChild(iconTd);
+    const num = Number(item.value);
+    const valueText = (item.value === '' || item.value == null) ? '' :
+      (Number.isFinite(num) ? num.toLocaleString('zh-CN') : String(item.value));
+    const vals = [item.category, item.quality, item.shape, valueText];
+    vals.forEach((v, i) => {
+      const td = document.createElement('td');
+      td.textContent = '';
+      if (i === 0) appendCategoryLabel(td, v, 14);
+      else td.textContent = v == null ? '' : v;
+      if (i > 0) td.className = 'num';
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  if (!visible.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 5; td.className = 'note';
+    td.textContent = catalog.length ? '当前筛选条件下没有藏品。' : '暂无数据。';
+    tr.appendChild(td); body.appendChild(tr);
+  }
+}
+
+function catalogRows(withIcon) {
+  return catalog.map(r => {
+    const row = {
+      category: r.category,
+      quality: r.quality,
+      warehouse: { shape: r.shape, grid: r.grid },
+      value: r.value
+    };
+    if (withIcon) row.icon = r.icon;
+    return row;
+  });
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function crc32(bytes) {
+  if (!crc32.table) {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    crc32.table = t;
+  }
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) crc = crc32.table[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function zipStore(files) {
+  const enc = new TextEncoder();
+  const pieces = [], central = [];
+  const dosDate = (46 << 9) | (12 << 5) | 4;
+  let offset = 0;
+  files.forEach(f => {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const local = new Uint8Array(30 + name.length);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true); lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true); lv.setUint16(26, name.length, true);
+    lv.setUint16(28, 0, true); local.set(name, 30);
+    pieces.push(local, data);
+    const cd = new Uint8Array(46 + name.length);
+    const cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true); cv.setUint16(28, name.length, true);
+    cv.setUint16(30, 0, true); cv.setUint16(32, 0, true); cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+    cd.set(name, 46); central.push(cd);
+    offset += local.length + data.length;
+  });
+  const size = central.reduce((s, c) => s + c.length, 0);
+  const end = new Uint8Array(22);
+  const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, size, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  return new Blob([...pieces, ...central, end], { type: 'application/zip' });
+}
+
+function exportCatalog() {
+  if (!catalog.length) { $('#exportStatus').textContent = '图鉴为空，没有可导出的内容。'; return; }
+  const text = JSON.stringify(catalogRows(false), null, 2);
+  downloadBlob(new Blob([text], { type: 'application/json' }), 'zzz-auction-catalog.json');
+  $('#exportStatus').textContent = '已导出 JSON，不含图标。';
+}
+
+async function exportPackage() {
+  if (!catalog.length) { $('#exportStatus').textContent = '图鉴为空，没有可导出的内容。'; return; }
+  const btn = $('#exportPackage');
+  btn.disabled = true;
+  $('#exportStatus').textContent = '正在打包 ' + catalog.length + ' 张图标…';
+  try {
+    const enc = new TextEncoder();
+    const files = [{
+      name: 'catalog.json',
+      data: enc.encode(JSON.stringify(catalogRows(true), null, 2) + '\n')
+    }];
+    for (const r of catalog) {
+      if (!r.icon) throw new Error('第 ' + r.id + ' 条缺少图标路径');
+      const res = await fetch(r.icon);
+      if (!res.ok) throw new Error('图标读取失败：' + r.icon);
+      files.push({ name: r.icon, data: new Uint8Array(await res.arrayBuffer()) });
+    }
+    downloadBlob(zipStore(files), 'zzz-auction-full.zip');
+    $('#exportStatus').textContent = '已导出完整包，包含 ' + catalog.length + ' 张图标。';
+  } catch (err) {
+    $('#exportStatus').textContent = '打包失败：' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+loadRepoCatalog();
+$('#exportJson').addEventListener('click', exportCatalog);
+$('#exportPackage').addEventListener('click', exportPackage);
+
+/* ---------- 估值辅助 ---------- */
+const ASSIST_MIN = 1, ASSIST_MAX = 25;
+
+/* ================= 估值下限求解器 =================
+   把下限定义成「满足全部已知约束的仓库配置里，总价值的最小值」，用整数规划求解。
+   变量是价值级种类（品类, 品质, 形状, 价值），共 329 个；约束来自统计表、箱体标记与全局上限。
+   单纯形用大 M 法；整数规划按总件数分层，因为加上件数上界后 LP 松弛界几乎贴合整数最优。 */
+const LP_EPS = 1e-9, LP_BIGM = 1e9;
+
+function lpSolve(c, n, eqs, ubs) {
+  const mEq = eqs.length, mUb = ubs.length, m = mEq + mUb;
+  if (m === 0) {
+    for (let j = 0; j < n; j++) if (c[j] < -LP_EPS) return null;
+    return { v: 0, x: new Float64Array(n) };
+  }
+  const nvar = n + mUb + m, W = nvar + 1;
+  const T = new Float64Array((m + 1) * W);
+  const artBase = n + mUb;
+  for (let i = 0; i < mEq; i++) {
+    const r = eqs[i].row, s = eqs[i].rhs < 0 ? -1 : 1, o = i * W;
+    for (let j = 0; j < n; j++) T[o + j] = r[j] * s;
+    T[o + artBase + i] = 1;
+    T[o + nvar] = eqs[i].rhs * s;
+  }
+  for (let k = 0; k < mUb; k++) {
+    const i = mEq + k, r = ubs[k].row, s = ubs[k].rhs < 0 ? -1 : 1, o = i * W;
+    for (let j = 0; j < n; j++) T[o + j] = r[j] * s;
+    T[o + n + k] = s;
+    T[o + artBase + i] = 1;
+    T[o + nvar] = ubs[k].rhs * s;
+  }
+  const basis = new Int32Array(m);
+  for (let i = 0; i < m; i++) basis[i] = artBase + i;
+  const mo = m * W;
+  for (let j = 0; j < n; j++) T[mo + j] = c[j];
+  for (let j = artBase; j < nvar; j++) T[mo + j] = LP_BIGM;
+  for (let i = 0; i < m; i++) {
+    const o = i * W;
+    for (let j = 0; j <= nvar; j++) T[mo + j] -= LP_BIGM * T[o + j];
+  }
+  if (!lpRun(T, basis, m, nvar, W)) return null;
+  for (let i = 0; i < m; i++) {
+    if (basis[i] >= n + mUb && T[i * W + nvar] > 1e-7) return null;
+  }
+  const x = new Float64Array(n);
+  let v = 0;
+  for (let i = 0; i < m; i++) {
+    const b = basis[i];
+    if (b < n) { x[b] = T[i * W + nvar]; v += c[b] * x[b]; }
+  }
+  return { v, x };
+}
+
+function lpRun(T, basis, m, ncols, W) {
+  const mo = m * W;
+  for (let iter = 0; iter < 20000; iter++) {
+    let j = -1;
+    for (let k = 0; k < ncols; k++) if (T[mo + k] < -LP_EPS) { j = k; break; }
+    if (j < 0) return true;
+    let best = Infinity, bi = -1;
+    for (let i = 0; i < m; i++) {
+      const a = T[i * W + j];
+      if (a > LP_EPS) {
+        const r = T[i * W + ncols] / a;
+        if (r < best - 1e-12 || (Math.abs(r - best) <= 1e-12 && basis[i] < basis[bi])) { best = r; bi = i; }
+      }
+    }
+    if (bi < 0) return false;
+    const bo = bi * W, inv = 1 / T[bo + j];
+    for (let k = 0; k <= ncols; k++) T[bo + k] *= inv;
+    for (let i = 0; i <= m; i++) {
+      if (i === bi) continue;
+      const o = i * W, f = T[o + j];
+      if (Math.abs(f) > LP_EPS) for (let k = 0; k <= ncols; k++) T[o + k] -= f * T[bo + k];
+    }
+    basis[bi] = j;
+  }
+  return false;
+}
+
+/* 分层分支定界：外层按总件数 K 枚举，内层对每个 K 做分支定界。
+   返回 { v, x, proven }；proven 为假表示节点预算用尽，v 仍是合法可行解。 */
+function solveLowerILP(c, n, eqs, ubs, countMax, nodeCap) {
+  const ones = new Float64Array(n).fill(1);
+  let best = null, bestX = null, proven = true;
+  const layers = [];
+  for (let K = 1; K <= countMax; K++) {
+    const u2 = ubs.concat([{ row: ones, rhs: K }]);
+    const r = lpSolve(c, n, eqs, u2);
+    if (r) layers.push({ lb: r.v, K });
+  }
+  layers.sort((a, b) => a.lb - b.lb);
+  for (const layer of layers) {
+    if (best !== null && layer.lb >= best - 1e-6) continue;
+    const u2 = ubs.concat([{ row: ones, rhs: layer.K }]);
+    let heap = [{ lb: layer.lb, seq: 0, e: eqs, u: u2 }];
+    let seq = 1, used = 0, local = null, localX = null;
+    while (heap.length && used < nodeCap) {
+      heap.sort((a, b) => a.lb - b.lb || a.seq - b.seq);
+      const node = heap.shift();
+      if (local !== null && node.lb >= local - 1e-6) continue;
+      if (best !== null && node.lb >= best - 1e-6) break;
+      used++;
+      const r = lpSolve(c, n, node.e, node.u);
+      if (!r) continue;
+      /* 当前节点的值只能说明它自己不低于 best，不能丢掉堆里其他界更低的节点 */
+      if (best !== null && r.v >= best - 1e-6) continue;
+      let bi = -1, bScore = -1;
+      for (let i = 0; i < n; i++) {
+        const f = r.x[i] - Math.floor(r.x[i]);
+        if (f > 1e-6 && f < 1 - 1e-6) {
+          const score = Math.min(f, 1 - f) * 1000 + c[i] / 1e6;
+          if (score > bScore) { bScore = score; bi = i; }
+        }
+      }
+      if (bi < 0) {
+        const xi = new Float64Array(n);
+        for (let i = 0; i < n; i++) xi[i] = Math.round(r.x[i]);
+        /* 层内可能先后找到多个整数解，只保留最小的那个 */
+        if (local === null || r.v < local) { local = r.v; localX = xi; }
+        continue;
+      }
+      const f = r.x[bi], row = new Float64Array(n), negRow = new Float64Array(n);
+      row[bi] = 1; negRow[bi] = -1;
+      heap.push({ lb: r.v, seq: seq++, e: node.e, u: node.u.concat([{ row, rhs: Math.floor(f) }]) });
+      heap.push({ lb: r.v, seq: seq++, e: node.e, u: node.u.concat([{ row: negRow, rhs: -Math.ceil(f) }]) });
+    }
+    if (heap.length && used >= nodeCap) proven = false;
+    if (local !== null && (best === null || local < best)) { best = local; bestX = localX; }
+  }
+  /* 各层线性松弛界的最小值是真实最小值的合法下界。找到的解贴住它就已经证明最优，
+     不必等搜索树跑完。 */
+  const lpBound = layers.length ? layers[0].lb : null;
+  if (best !== null && lpBound !== null && best <= lpBound + 1e-6) proven = true;
+  return { v: best, x: bestX, proven, lpBound };
+}
+
+/* ================= 下限模型 =================
+   约束来源三处：统计表行、箱体标记、全局上限。
+   统计表里用户填了件数就是等式；只有箱体标记贡献出来的件数是大于等于。
+   箱体虚线标记锚定左上角，形状只能向右向下延伸，必须放得进箱体且不压其他标记。
+   填满区间是格 1 到 N，N 取已知最大格号与 84 的较大值。 */
+const LOWER_COUNT_MAX = 45, LOWER_Z_MAX = 4, LOWER_MIN_FILL = 84;
+/* 节点预算。实测放宽到 20 万单次求解会跑 500 秒以上，页面会假死，所以保持小预算。 */
+const LOWER_NODE_CAP = 60;
+let lowerKinds = null, lowerKindsKey = '';
+
+/* 种类表跟着图鉴走。图鉴是异步读的，读回来以前不能把空表缓存住，
+   否则后面每次求解都拿着空表，把所有标记都报成「图鉴里没有」。 */
+function buildLowerKinds() {
+  if (!catalog.length) { lowerKinds = null; lowerKindsKey = ''; return; }
+  const key = catalog.length + '|' + catalog[0].id + '|' + catalog[catalog.length - 1].id;
+  if (lowerKinds && lowerKindsKey === key) return;
+  const seen = new Map();
+  catalog.forEach(x => {
+    const k = [x.category, x.quality, x.shape, x.value].join('|');
+    if (!seen.has(k)) {
+      seen.set(k, { cat: x.category, q: x.quality, shape: x.shape,
+        value: Number(x.value), cells: shapeArea(x.shape) });
+    }
+  });
+  lowerKinds = Array.from(seen.values()).sort((a, b) =>
+    a.cat.localeCompare(b.cat) || a.q.localeCompare(b.q) ||
+    a.shape.localeCompare(b.shape) || a.value - b.value);
+  lowerKindsKey = key;
+}
+
+/* 该品类品质下是否存在宽 w 高 h 的物品（属性未知时只要有任一品类品质具备即可）。
+   朝向严格比对：宽 1 高 2 的物品不能当宽 2 高 1 用。 */
+function shapeExistsFor(cat, q, w, h) {
+  return catalog.some(x => {
+    if (cat && cat !== '*' && x.category !== cat) return false;
+    if (q && q !== '*' && x.quality !== q) return false;
+    const d = shapeDims(x.shape);
+    return !!d && d.w === w && d.h === h;
+  });
+}
+
+/* 几何层：候选形状只剩一个时，轮廓就是确定的 */
+function autoFixByGeometry(cells) {
+  let changed = false;
+  regions.forEach(rg => {
+    if (rg.shape !== 'unknown') return;
+    const opts = regionShapeOptions(rg, cells);
+    if (opts.length !== 1) return;
+    rg.shape = opts[0].w + 'x' + opts[0].h;
+    changed = true;
+  });
+  return changed;
+}
+
+/* 统计表层：按占格数比对件数。统计表给了占 g 格的件数 N，箱体里已确定 M 件，
+   还差 R 件；未确定标记里能放占 g 格的正好 R 个，且每个的占 g 格形状唯一，
+   这批标记的轮廓就是确定的。件数有多个候选时，只有全部候选推出同一个 R 才确定。 */
+function autoFixByStat(cells) {
+  const need = new Map();
+  statRows.forEach(row => {
+    if (row.group !== 'shape') return;
+    const g = Number(row.value);
+    if (!Number.isFinite(g) || g <= 0) return;
+    const usable = statCandidates(row).filter(c => !c.autoOut && !c.userOut);
+    const ns = usable.length ? usable.map(c => c.n)
+      : ((Number(row.count) || 0) > 0 ? [Number(row.count)] : []);
+    if (!ns.length) return;
+    const set = need.get(g) || new Set();
+    ns.forEach(n => set.add(n));
+    need.set(g, set);
+  });
+  if (!need.size) return false;
+
+  let changed = false;
+  for (let round = 0; round < 20; round++) {
+    let roundChanged = false;
+    const fixed = new Map();
+    regions.forEach(rg => {
+      const d = shapeDims(rg.shape);
+      if (d) fixed.set(d.w * d.h, (fixed.get(d.w * d.h) || 0) + 1);
+    });
+    const open = regions.filter(rg => rg.shape === 'unknown');
+    if (!open.length) break;
+    const optsOf = new Map();
+    const optsFor = rg => {
+      if (!optsOf.has(rg.id)) optsOf.set(rg.id, regionShapeOptions(rg, cells));
+      return optsOf.get(rg.id);
+    };
+    need.forEach((ns, g) => {
+      const rests = new Set();
+      ns.forEach(n => rests.add(n - (fixed.get(g) || 0)));
+      if (rests.size !== 1) return;
+      const rest = [...rests][0];
+      if (rest <= 0) return;
+      const cands = open.filter(rg => optsFor(rg).some(o => o.w * o.h === g));
+      if (cands.length !== rest) return;
+      const picks = [];
+      let unique = true;
+      cands.forEach(rg => {
+        const fits = optsFor(rg).filter(o => o.w * o.h === g);
+        if (fits.length !== 1) { unique = false; return; }
+        picks.push([rg, fits[0]]);
+      });
+      if (!unique) return;
+      picks.forEach(([rg, o]) => {
+        rg.shape = o.w + 'x' + o.h;
+        roundChanged = true;
+      });
+    });
+    if (!roundChanged) break;
+    changed = true;
+  }
+  return changed;
+}
+
+/* 两种推理交替跑到不动点：几何确定一处可能让另一处也跟着确定 */
+function autoFixRegions() {
+  const cells = lowerFillCells();
+  let changed = false;
+  for (let i = 0; i < 12; i++) {
+    const a = autoFixByGeometry(cells);
+    const b = autoFixByStat(cells);
+    if (!a && !b) break;
+    changed = true;
+  }
+  return changed;
+}
+
+/* 开关开启时自动确定轮廓；有变化才入撤销栈，撤销可以回到自动确定前的状态 */
+let skipAutoFix = false;
+function applyAutoFix() {
+  const box = $('#autoFixShape');
+  if (!box || !box.checked || skipAutoFix) return;
+  if (!regions.some(rg => rg.shape === 'unknown')) return;
+  const before = JSON.stringify(regions);
+  if (!autoFixRegions()) return;
+  if (JSON.stringify(regions) === before) return;
+  const n = regions.filter(rg => {
+    const old = JSON.parse(before).find(o => o.id === rg.id);
+    return old && old.shape !== rg.shape;
+  }).length;
+  pushRegionHistory(before);
+  bumpRegionsVersion();
+  paintGrid();
+  showToast('已根据约束自动确定 ' + n + ' 个区域的轮廓，撤销可还原');
+}
+
+/* 区域可用的形状：多格框选的形状由范围固定；单格虚线锚定左上角，向右下延伸。
+   超出填满区间的格子不属于仓库，不能占用；图鉴里不存在的形状也不能用。
+   单格已经手动固定轮廓时只认那一个朝向，不枚举其他形状。 */
+function regionShapeOptions(rg, fillCells) {
+  const w = rg.rect.c2 - rg.rect.c1 + 1, h = rg.rect.r2 - rg.rect.r1 + 1;
+  const limit = fillCells || ROWS * COLS;
+  if (w * h > 1) return [{ w, h }];
+  const attrs = statRegionAttrs(rg);
+  const cat = attrs.category || '*', q = attrs.quality || '*';
+  const occupied = occupiedByOthers(rg);
+  const fits = dd => {
+    if (dd.w > COLS - rg.rect.c1 || dd.h > ROWS - rg.rect.r1) return false;
+    for (let r = rg.rect.r1; r < rg.rect.r1 + dd.h; r++) {
+      for (let c = rg.rect.c1; c < rg.rect.c1 + dd.w; c++) {
+        if (occupied.has(indexOfPos(r, c)) || indexOfPos(r, c) > limit) return false;
+      }
+    }
+    return true;
+  };
+  if (rg.shape !== 'unknown') {
+    /* 固定了就按固定的朝向取。图鉴里确实没有这一种时保留这个形状，
+       交给约束行报「图鉴里没有这样的物品」，不能悄悄当成没标记。 */
+    const fixed = shapeDims(rg.shape);
+    return fixed && fits(fixed) ? [fixed] : [];
+  }
+  const out = [];
+  ['1x1', '1x2', '2x1', '2x2', '2x3', '3x2', '3x3', '3x4', '4x3'].forEach(s => {
+    const d = shapeDims(s);
+    if (!d) return;
+    [d, { w: d.h, h: d.w }].forEach(dd => {
+      if (out.some(o => o.w === dd.w && o.h === dd.h)) return;
+      if (!shapeExistsFor(cat, q, dd.w, dd.h)) return;
+      if (fits(dd)) out.push(dd);
+    });
+  });
+  return out;
+}
+
+/* 统计表隐含的最小占格：三种分组各自覆盖同一批物品，取各组推算格数的最大值。
+   件数与单件格数都有的行才计入，占格数分组的单件格数就是行本身的值。 */
+function statMinCells() {
+  const per = { quality: 0, category: 0, shape: 0 };
+  statRows.forEach(row => {
+    const c = row.calc || statCalc(row);
+    if (!c.n) return;
+    const perCells = row.group === 'shape' ? Number(row.value) : (Number(row.perCells) || 0);
+    if (!(perCells > 0)) return;
+    per[row.group] += c.n * perCells;
+  });
+  return Math.max(0, ...Object.values(per));
+}
+
+/* 填满区间右端：最后一个已标记的格子、84 与统计表隐含的最小占格取较大。
+   最后一格之后玩家还没看到，不假定还有物品；仓库容得下已知物品时 N 只会小幅延伸。 */
+function lowerFillCells() {
+  let maxCell = 0;
+  regions.forEach(rg => {
+    maxCell = Math.max(maxCell, indexOfPos(rg.rect.r2, rg.rect.c2));
+  });
+  let n = Math.max(maxCell, LOWER_MIN_FILL, statMinCells());
+  /* 某个区域在 N 内放不下任何形状时把 N 往后延伸到放得下为止。
+     放到 120 仍放不下说明标记本身与图鉴冲突，交给上层报冲突，不无限抬高 N。 */
+  while (n < ROWS * COLS) {
+    const stuck = regions.some(rg => regionShapeOptions(rg, n).length === 0);
+    if (!stuck) return n;
+    n++;
+  }
+  return n;
+}
+
+/* 区域已确定到具体某一种时返回种类下标，否则 -1。
+   套用了图鉴条目取那一条；手工价值唯一命中图鉴时也取那一条。 */
+function resolvedKindOf(rg) {
+  if (!lowerKinds) buildLowerKinds();
+  if (!lowerKinds) return -1;
+  if (rg.appliedId) {
+    const it = catalog.find(x => x.id === rg.appliedId);
+    if (it) {
+      const i = lowerKinds.findIndex(k => k.cat === it.category && k.q === it.quality &&
+        k.shape === it.shape && k.value === Number(it.value));
+      if (i >= 0) return i;
+    }
+  }
+  const manual = Number(rg.value) || 0;
+  if (manual > 0) {
+    const pool = regionPool(rg);
+    const hit = pool.filter(x => Number(x.value) === manual);
+    if (hit.length) {
+      const it = hit[0];
+      return lowerKinds.findIndex(k => k.cat === it.category && k.q === it.quality &&
+        k.shape === it.shape && k.value === Number(it.value));
+    }
+  }
+  return -1;
+}
+
+function sumTotal(group) {
+  return Object.values(group).reduce((s, x) => s + (Number(x.total) || 0), 0);
+}
+
+/* 提示里怎么称呼统计表的一个种类 */
+function statKeyLabel(group, value) {
+  if (group === 'quality') return value + ' 品质';
+  if (group === 'category') return value;
+  return '占 ' + value + ' 格';
+}
+
+function kindLabel(k) {
+  return k.cat + ' ' + k.q + ' ' + shapeLabel(k.shape) + ' ' + fmt(k.value, 0);
+}
+
+/* 箱体标记按（品类, 品质）聚合后的说法 */
+function attrText(cat, q) {
+  if (cat === '*' && q === '*') return '品类与品质都未指定';
+  if (cat === '*') return q + ' 品质';
+  if (q === '*') return cat;
+  return cat + ' ' + q + ' 品质';
+}
+
+/* 约束是否可行：目标取零，只看有没有解 */
+function lowerFeasible(eqs, ubs, n) {
+  return lpSolve(new Float64Array(n), n, eqs, ubs) !== null;
+}
+
+/* 出无解时找出最小冲突集：逐条试着删约束，删掉之后仍然无解的就不属于冲突。
+   先删箱体侧的约束，优先留下统计表与全局上限这些有据可查的；
+   冲突若只出在统计表与全局上限之间，就只在那一小撮里找，不去动箱体约束。 */
+const LOWER_TAG_ORDER = { boxShape: 3, resolved: 3, manual: 3, statMin: 2, statTotal: 2, statCells: 2, statCount: 1, saturated: 1, noItem: 0, fill: 0, fillMax: 0, zMax: 0, countMax: 0, boxCells: 0 };
+const LOWER_DIAG_BUDGET = 60;
+function diagnoseLowerConflict(eqs, ubs, n) {
+  const items = [];
+  eqs.forEach((c, i) => items.push({ eq: true, i, tag: c.tag || null }));
+  ubs.forEach((c, i) => items.push({ eq: false, i, tag: c.tag || null }));
+  const isBox = t => !t || t.kind === 'boxShape' || t.kind === 'resolved' || t.kind === 'manual';
+  const build = list => ({
+    eq: list.filter(x => x.eq).map(x => eqs[x.i]),
+    ub: list.filter(x => !x.eq).map(x => ubs[x.i])
+  });
+  const core = items.filter(x => !isBox(x.tag));
+  let keep = items;
+  if (core.length) {
+    const c = build(core);
+    if (!lowerFeasible(c.eq, c.ub, n)) keep = core;
+  }
+  keep = keep.slice().sort((a, b) =>
+    (LOWER_TAG_ORDER[b.tag ? b.tag.kind : 'boxShape'] || 0) - (LOWER_TAG_ORDER[a.tag ? a.tag.kind : 'boxShape'] || 0));
+  let budget = LOWER_DIAG_BUDGET;
+  for (let k = 0; k < keep.length && budget > 0; k++) {
+    const trial = keep.filter((_, j) => j !== k);
+    const t = build(trial);
+    budget--;
+    if (!lowerFeasible(t.eq, t.ub, n)) { keep = trial; k--; }
+  }
+  return keep.map(x => x.tag).filter(Boolean);
+}
+
+/* 把冲突集写成人话。只有冲突里除了「填满」之外没有别的硬约束时，才提示可以关掉自动填充 */
+function lowerConflictNote(tags) {
+  const list = tags || [];
+  const texts = [];
+  list.forEach(t => { if (t && t.text && !texts.includes(t.text)) texts.push(t.text); });
+  if (!texts.length) return '填的数字和标记对不上，检查一下';
+  const kinds = new Set(list.map(t => t && t.kind));
+  const hard = ['statCount', 'statCells', 'statTotal', 'boxCells', 'zMax', 'countMax', 'saturated', 'noItem'];
+  const hint = kinds.has('fill') && !hard.some(k => kinds.has(k))
+    ? '可以到设置里关掉「自动填充整仓」再试' : '';
+  return '无解：' + texts.join('；') + (hint ? '。' + hint : '');
+}
+
+/* 组装约束并求解。autoFill 为真时要求填满格 1 到 N，否则不约束格数。
+   返回 { v, x, proven, cells, infeasible, conflict } */
+function solveLowerBound(autoFill) {
+  buildLowerKinds();
+  /* 图鉴没读到就没有种类可解。不返回无解，避免把「还没加载」说成「图鉴里没有」。 */
+  if (!lowerKinds) {
+    return { v: null, x: null, proven: false, cells: 0, infeasible: false, noCatalog: true,
+      packed: null, lpBound: null, conflict: null };
+  }
+  const n = lowerKinds.length;
+  const cost = new Float64Array(n), cellRow = new Float64Array(n);
+  lowerKinds.forEach((k, i) => { cost[i] = k.value; cellRow[i] = k.cells; });
+  const rowOf = fn => {
+    const r = new Float64Array(n);
+    for (let i = 0; i < n; i++) if (fn(lowerKinds[i])) r[i] = 1;
+    return r;
+  };
+  const negOf = r => { const o = new Float64Array(n); for (let i = 0; i < n; i++) o[i] = -r[i]; return o; };
+  const eqs = [], ubs = [];
+
+  /* 统计表：用户填了件数作等式；只由箱体贡献的件数作大于等于。
+     行里填了总价值或平均单价时，这批物品的价值是已知量，作等式约束；
+     不同分组是同一批物品的不同切法，所以总额只取信息最全的一组计价，其余组只约束件数。 */
+  const groupRow = { quality: {}, category: {}, shape: {} };
+  statRows.forEach(row => {
+    const c = row.calc || statCalc(row);
+    if (!c.n) return;
+    const key = String(row.value);
+    const slot = groupRow[row.group][key] || (groupRow[row.group][key] = { n: 0, fixed: false, total: 0, cells: 0 });
+    slot.n += c.n;
+    if ((Number(row.count) || 0) > 0) slot.fixed = true;
+    slot.total += Number(c.total) || 0;
+    /* 单件格数按「这一档一共至少占这么多格」约束，不假定每件形状相同 */
+    const per = row.group === 'shape' ? 0 : (Number(row.perCells) || 0);
+    if (per > 0) slot.cells += c.n * per;
+  });
+  /* 饱和品质的上界压到箱体已标记的件数，剩余空格只能由未饱和的品质填充 */
+  const sat = saturatedQualities();
+  Object.entries(sat).forEach(([q, have]) => {
+    ubs.push({ row: rowOf(k => k.q === q), rhs: have,
+      tag: { kind: 'saturated', text: '「' + q + ' 品质」已经全部揭示，件数不能再超过箱体里的 ' + have + ' 件' } });
+  });
+
+  const moneyGroup = ['quality', 'category', 'shape']
+    .filter(g => Object.values(groupRow[g]).some(s => s.total > 0))
+    .sort((a, b) => sumTotal(groupRow[b]) - sumTotal(groupRow[a]))[0] || null;
+  ['quality', 'category', 'shape'].forEach(group => {
+    Object.entries(groupRow[group]).forEach(([key, slot]) => {
+      const row = group === 'shape'
+        ? rowOf(k => String(k.cells) === key)
+        : rowOf(k => (group === 'quality' ? k.q : k.cat) === key);
+      const label = statKeyLabel(group, key);
+      if (slot.fixed) eqs.push({ row, rhs: slot.n,
+        tag: { kind: 'statCount', text: '统计表里「' + label + '」填了 ' + slot.n + ' 件' } });
+      else ubs.push({ row: negOf(row), rhs: -slot.n,
+        tag: { kind: 'statMin', text: '统计表里「' + label + '」至少 ' + slot.n + ' 件' } });
+      /* 已知总额的组按价值下界约束。游戏显示的总额可能经过缩写取整，
+         用等式会频繁无解；用大于等于既利用了这批信息，又不会高估下限。 */
+      if (moneyGroup === group && slot.total > 0) {
+        const valRow = new Float64Array(n);
+        for (let i = 0; i < n; i++) if (row[i]) valRow[i] = lowerKinds[i].value;
+        ubs.push({ row: negOf(valRow), rhs: -slot.total,
+          tag: { kind: 'statTotal', text: '统计表里「' + label + '」的总价值不低于 ' + fmt(slot.total, 0) } });
+      }
+      /* 填了单件格数的品质行、品类行：这一档一共至少占这么多格 */
+      if (group !== 'shape' && slot.cells > 0) {
+        const cellRowOfGroup = new Float64Array(n);
+        for (let i = 0; i < n; i++) if (row[i]) cellRowOfGroup[i] = lowerKinds[i].cells;
+        ubs.push({ row: negOf(cellRowOfGroup), rhs: -slot.cells,
+          tag: { kind: 'statCells', text: '统计表里「' + label + '」一共至少占 ' + slot.cells + ' 格' } });
+      }
+    });
+  });
+
+  /* 箱体里已确定的物品（套用了图鉴条目，或手工价值落在候选区间内）按那一种计入 */
+  regions.forEach(rg => {
+    const fixedKind = resolvedKindOf(rg);
+    if (fixedKind < 0) return;
+    const row = new Float64Array(n);
+    row[fixedKind] = 1;
+    ubs.push({ row: negOf(row), rhs: -1,
+      tag: { kind: 'resolved', text: '箱体里已确定的「' + kindLabel(lowerKinds[fixedKind]) + '」必须在内' } });
+  });
+
+  const cells = lowerFillCells();
+
+  /* 箱体标记：按（品类, 品质）聚合下界。
+     同一件物品只能占一个区域，所以件数必须不少于区域数；形状还要落在区域的可用集合里。
+     对每个可用形状集合 S，形状属于 S 的件数不少于「可用集合被 S 包含」的区域数。 */
+  const byAttr = new Map();
+  regions.forEach(rg => {
+    const attrs = statRegionAttrs(rg);
+    const shapes = regionShapeOptions(rg, cells).map(o => o.w + 'x' + o.h);
+    if (!shapes.length) return;
+    const key = (attrs.category || '*') + '|' + (attrs.quality || '*');
+    if (!byAttr.has(key)) byAttr.set(key, []);
+    byAttr.get(key).push(new Set(shapes));
+  });
+  byAttr.forEach((sets, key) => {
+    const [cat, q] = key.split('|');
+    const match = k => (cat === '*' || k.cat === cat) && (q === '*' || k.q === q);
+    /* 朝向严格比对：可用形状集合里的每个方向都是图鉴里真实存在的朝向 */
+    const shapeRow = shapeSet => rowOf(k => match(k) && shapeSet.has(k.shape));
+    const attrLabel = attrText(cat, q);
+    /* 整行没有任何物品时，这条约束本身就不成立：标记的品类品质与形状在图鉴里不存在 */
+    const tagOf = (row, count, shapeSet) => {
+      if (!row.some(v => v !== 0)) {
+        return { kind: 'noItem', text: '图鉴里没有「' + attrLabel + ' ' +
+          Array.from(shapeSet).map(shapeLabel).join('、') + '」这样的物品' };
+      }
+      return { kind: 'boxShape', text: '箱体里「' + attrLabel + '」有 ' + count + ' 件标记' +
+        (shapeSet.size > 3 ? '，形状有 ' + shapeSet.size + ' 种可能'
+          : '，形状只能是 ' + Array.from(shapeSet).map(shapeLabel).join('、')) };
+    };
+    const union = new Set();
+    sets.forEach(s => s.forEach(v => union.add(v)));
+    const unionRow = negOf(shapeRow(union));
+    ubs.push({ row: unionRow, rhs: -sets.length, tag: tagOf(unionRow, sets.length, union) });
+    const distinct = new Map();
+    sets.forEach(s => {
+      const sig = Array.from(s).sort().join(',');
+      distinct.set(sig, (distinct.get(sig) || 0) + 1);
+    });
+    distinct.forEach((cnt, sig) => {
+      const S = new Set(sig.split(','));
+      const covered = sets.filter(s => Array.from(s).every(v => S.has(v))).length;
+      if (covered > cnt) {
+        const subRow = negOf(shapeRow(S));
+        ubs.push({ row: subRow, rhs: -covered, tag: tagOf(subRow, covered, S) });
+      }
+    });
+  });
+
+  /* 已确定到具体物品的区域：这一种物品必须在内，件数不少于区域数。
+     手动指定了价值的区域：这一组物品的价值不少于手动值。 */
+  const pinned = new Map();
+  regions.forEach(rg => {
+    const item = resolveRegionItem(rg);
+    if (item) {
+      const idx = lowerKinds.findIndex(k => k.cat === item.category && k.q === item.quality &&
+        k.shape === item.shape && k.value === Number(item.value));
+      if (idx >= 0) pinned.set(idx, (pinned.get(idx) || 0) + 1);
+    }
+    const manual = Number(rg.value) || 0;
+    if (manual <= 0) return;
+    /* 手工值落在候选区间外视为笔误，不参与约束 */
+    const [vlo, vhi] = regionValueRange(rg);
+    if (manual < vlo || manual > vhi) return;
+    const attrs = statRegionAttrs(rg);
+    const shapes = regionShapeOptions(rg, cells).map(o => o.w + 'x' + o.h);
+    if (!shapes.length) return;
+    const set = new Set(shapes);
+    const valRow = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const k = lowerKinds[i];
+      if (attrs.category && k.cat !== attrs.category) continue;
+      if (attrs.quality && k.q !== attrs.quality) continue;
+      if (!set.has(k.shape)) continue;
+      valRow[i] = k.value;
+    }
+    ubs.push({ row: negOf(valRow), rhs: -manual,
+      tag: valRow.some(v => v !== 0)
+        ? { kind: 'manual', text: '箱体里手工价值 ' + fmt(manual, 0) + ' 的那件' }
+        : { kind: 'noItem', text: '图鉴里没有「' + attrText(attrs.category || '*', attrs.quality || '*') + ' ' +
+            Array.from(set).map(shapeLabel).join('、') + '」这样的物品' } });
+  });
+  pinned.forEach((cnt, idx) => {
+    const row = new Float64Array(n);
+    row[idx] = 1;
+    ubs.push({ row: negOf(row), rhs: -cnt,
+      tag: { kind: 'resolved', text: '箱体里已确定的「' + kindLabel(lowerKinds[idx]) + '」至少 ' + cnt + ' 件' } });
+  });
+
+  if (autoFill) eqs.push({ row: cellRow, rhs: cells,
+    tag: { kind: 'fill', text: '填满 ' + cells + ' 格' } });
+  else ubs.push({ row: cellRow, rhs: cells,
+    tag: { kind: 'fillMax', text: '占格不超过 ' + cells + ' 格' } });
+  ubs.push({ row: rowOf(k => k.q === 'Z'), rhs: LOWER_Z_MAX,
+    tag: { kind: 'zMax', text: 'Z 品质最多 ' + LOWER_Z_MAX + ' 件' } });
+  ubs.push({ row: new Float64Array(n).fill(1), rhs: LOWER_COUNT_MAX,
+    tag: { kind: 'countMax', text: '总件数最多 ' + LOWER_COUNT_MAX + ' 件' } });
+  ubs.push({ row: cellRow, rhs: ROWS * COLS,
+    tag: { kind: 'boxCells', text: '箱体一共只有 ' + ROWS * COLS + ' 格' } });
+
+  /* 几何只进了部分约束（区域形状候选），所以整数规划是真实问题的松弛，
+     它的最优值是合法下界，不会高估。装箱验证只用来标注这个下界是否同时可实现。 */
+  const r = solveLowerILP(cost, n, eqs, ubs, LOWER_COUNT_MAX, LOWER_NODE_CAP);
+  if (r.v === null) {
+    /* 线性松弛都不可行才是真的约束冲突；否则只是节点预算用尽没找到整数解 */
+    const lp = lpSolve(cost, n, eqs, ubs);
+    if (!lp) {
+      return { v: null, x: null, proven: false, cells, infeasible: true, packed: null, lpBound: null,
+        conflict: diagnoseLowerConflict(eqs, ubs, n) };
+    }
+    return { v: null, x: null, proven: false, cells, infeasible: false, packed: null, lpBound: lp.v, conflict: null };
+  }
+  let packed = null, reason = '';
+  if (autoFill && r.proven) {
+    const pk = verifyLowerPacking(r.x, cells);
+    packed = pk.ok; reason = pk.reason;
+  }
+  return { v: r.v, x: r.x, proven: r.proven, lpBound: r.lpBound, cells, infeasible: false, packed, reason };
+}
+
+/* 装箱验证：把解出来的件数真正摆进箱体。
+   区域按属性与可用形状取走对应物品，剩余物品精确铺满剩余空格。
+   返回 { ok, placed, reason }；搜索有步数上限，超限按未验证处理。 */
+const PACK_STEP_CAP = 200000;
+
+function verifyLowerPacking(sol, fillCells) {
+  if (!lowerKinds) buildLowerKinds();
+  const counts = new Int32Array(lowerKinds.length);
+  for (let i = 0; i < sol.length; i++) counts[i] = Math.round(sol[i]);
+  const grid = new Uint8Array(ROWS * COLS);
+  for (let n = fillCells + 1; n <= ROWS * COLS; n++) grid[n - 1] = 1;
+  const free = (r, c) => r >= 0 && r < ROWS && c >= 0 && c < COLS && !grid[r * COLS + c];
+  const fits = (r, c, w, h) => {
+    for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) if (!free(r + i, c + j)) return false;
+    return true;
+  };
+  const put = (r, c, w, h, v) => {
+    for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) grid[(r + i) * COLS + c + j] = v;
+  };
+  const take = (cat, q, w, h) => {
+    for (let i = 0; i < lowerKinds.length; i++) {
+      if (counts[i] <= 0) continue;
+      const k = lowerKinds[i];
+      if (cat && cat !== '*' && k.cat !== cat) continue;
+      if (q && q !== '*' && k.q !== q) continue;
+      const d = shapeDims(k.shape);
+      if (!d) continue;
+      if (d.w === w && d.h === h) { counts[i]--; return i; }
+    }
+    return -1;
+  };
+  let steps = 0;
+  const regionList = regions.map(rg => {
+    const attrs = statRegionAttrs(rg);
+    const w = rg.rect.c2 - rg.rect.c1 + 1, h = rg.rect.r2 - rg.rect.r1 + 1;
+    return { rg, cat: attrs.category || '*', q: attrs.quality || '*',
+      fixed: w * h > 1, opts: regionShapeOptions(rg, fillCells) };
+  });
+  regionList.sort((a, b) => a.opts.length - b.opts.length);
+
+  const placeRegions = idx => {
+    if (idx >= regionList.length) return true;
+    const it = regionList[idx], r0 = it.rg.rect.r1, c0 = it.rg.rect.c1;
+    for (const o of it.opts) {
+      if (++steps > PACK_STEP_CAP) return false;
+      if (!fits(r0, c0, o.w, o.h)) continue;
+      const used = take(it.cat, it.q, o.w, o.h);
+      if (used < 0) continue;
+      put(r0, c0, o.w, o.h, 1);
+      if (placeRegions(idx + 1)) return true;
+      put(r0, c0, o.w, o.h, 0);
+      counts[used]++;
+    }
+    return false;
+  };
+  if (regionList.length && !placeRegions(0)) {
+    return { ok: false, placed: false, reason: steps > PACK_STEP_CAP ? '验证超时，区域摆放未确认' : '区域无法按约束摆入箱体' };
+  }
+
+  const shapes = [];
+  for (let i = 0; i < lowerKinds.length; i++) {
+    for (let t = 0; t < counts[i]; t++) shapes.push(shapeDims(lowerKinds[i].shape));
+  }
+  shapes.sort((a, b) => b.w * b.h - a.w * a.h);
+  const firstFree = () => {
+    for (let i = 0; i < ROWS * COLS; i++) if (!grid[i]) return i;
+    return -1;
+  };
+  const tile = () => {
+    if (++steps > PACK_STEP_CAP) return false;
+    const idx = firstFree();
+    if (idx < 0) return shapes.every(s => s === null);
+    const r = Math.floor(idx / COLS), c = idx % COLS;
+    for (let s = 0; s < shapes.length; s++) {
+      const d = shapes[s];
+      if (!d) continue;
+      /* 物品朝向固定，铺剩余空格时也不能旋转 */
+      if (!fits(r, c, d.w, d.h)) continue;
+      put(r, c, d.w, d.h, 1);
+      const saved = shapes[s]; shapes[s] = null;
+      if (tile()) return true;
+      shapes[s] = saved;
+      put(r, c, d.w, d.h, 0);
+      if (++steps > PACK_STEP_CAP) return false;
+    }
+    return false;
+  };
+  if (!tile()) return { ok: false, placed: true, reason: steps > PACK_STEP_CAP ? '验证超时，剩余空格未确认' : '剩余物品无法铺满空格' };
+  return { ok: true, placed: true, reason: '' };
+}
+
+/* 均价判定。默认按容差口径，允许 0.01 误差；勾选「游戏内四舍五入」后，
+   游戏显示的均价是 round(总价 ÷ 件数, 2)，反算必须满足 round(T′ ÷ n, 2) 与输入完全相等。
+   T′ 必须是 50 的倍数，所以候选 T′ 只可能落在 n × V ± 0.005 × n 这一段里。 */
+const LOOSE_TOL = 0.01;
+/* 游戏显示的均价带四舍五入，实际会出现差 0.01 的情况；默认用容差口径，
+   勾选设置里的严格相等才要求反算与输入完全一致。 */
+let strictRound = false;
+let autoFill = true;
+
+function roundTotalCands(n, V) {
+  const shown = Math.round(V * 100) / 100;
+  const lo = n * shown - 0.005 * n, hi = n * shown + 0.005 * n;
+  /* 窗口宽度是 0.01 × n，n 不超过 120 时最多含一个 50 的倍数。
+     加上有限步数与有限性检查，避免极大输入下 T += 50 不推进造成死循环。 */
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return [];
+  const out = [];
+  let T = Math.ceil(lo / 50) * 50;
+  for (let step = 0; step < 8; step++) {
+    if (!(T <= hi + 1e-9)) break;
+    if (T > 0 && Math.abs(Math.round(T / n * 100) / 100 - shown) < 1e-9 &&
+      !out.includes(T)) out.push(T);
+    const next = T + 50;
+    if (next === T) break;
+    T = next;
+  }
+  return out;
+}
+
+/* 统一产出某个 n 下的候选：返回 { n, product, rounded, reverse, err, ok } */
+function avgCandidate(n, V) {
+  const product = n * V;
+  if (strictRound) {
+    const cands = roundTotalCands(n, V);
+    if (!cands.length) {
+      const rounded = Math.round(product / 50) * 50;
+      const reverse = rounded / n;
+      return { n, product, rounded, reverse, err: Math.abs(reverse - V), ok: false };
+    }
+    const shown = Math.round(V * 100) / 100;
+    let best = cands[0];
+    cands.forEach(T => { if (Math.abs(T / n - shown) < Math.abs(best / n - shown)) best = T; });
+    return { n, product, rounded: best, reverse: best / n, err: Math.abs(best / n - shown), ok: true };
+  }
+  const rounded = Math.round(product / 50) * 50;
+  const reverse = rounded / n;
+  const err = Math.abs(reverse - V);
+  return { n, product, rounded, reverse, err, ok: err < LOOSE_TOL };
+}
+const QUALITY_LABELS = { C: 'C 绿', B: 'B 蓝', A: 'A 紫', S: 'S 黄', Z: 'Z 红' };
+const SHAPE_OPTIONS = [['fixed', '固定'], ['unknown', '不固定']];
+const QUALITY_CLASS = { C: 'q-C', B: 'q-B', A: 'q-A', S: 'q-S', Z: 'q-Z' };
+/* 品类图标：玩家在游戏内看到的是图标而不是四个字，页面所有品类名称前都带上它 */
+const CATEGORY_ICON = {
+  '工业物资': 'icons/category/gongye.png',
+  '战术装备': 'icons/category/zhanshu.png',
+  '收藏纪念': 'icons/category/shoucang.png',
+  '日用服饰': 'icons/category/riyong.png',
+  '珠宝饰品': 'icons/category/zhubao.png',
+  '音像文件': 'icons/category/yinxiang.png'
+};
+function categoryIconImg(cat, size) {
+  const img = document.createElement('img');
+  img.className = 'cat-icon';
+  img.src = CATEGORY_ICON[cat];
+  img.alt = '';
+  img.width = size || 14;
+  img.height = size || 14;
+  return img;
+}
+
+/* 往元素里追加「图标 + 文字」的品类标签；图标缺失时退化成纯文字 */
+function appendCategoryLabel(el, cat, iconSize) {
+  if (CATEGORY_ICON[cat]) el.appendChild(categoryIconImg(cat, iconSize));
+  el.appendChild(document.createTextNode(cat));
+}
+
+/* 原生 select 的选项里放不了图标。host 里造一个等价下拉，原生 select 隐藏起来留作值载体：
+   用户点选时改它的 value 并派发 change，外部代码照旧读写 select。 */
+function fireSelectChange(sel) {
+  if (typeof Event === 'function' && typeof sel.dispatchEvent === 'function') {
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  } else if (typeof sel.emit === 'function') {
+    sel.emit('change', { target: sel });
+  }
+}
+
+/* 打开着的下拉面板：点空白处或滚动时统一收起 */
+const openPanels = new Set();
+function closeDropdowns() {
+  Array.from(openPanels).forEach(el => {
+    el.hidden = true;
+    if (typeof document.contains === 'function' && !document.contains(el)) openPanels.delete(el);
+  });
+}
+
+/* 面板用 fixed 定位，避开祖先的滚动裁剪；宽度至少跟锚点一样，位置夹在视口里 */
+const PANEL_MIN_W = 210;
+function placePanel(panel, anchor) {
+  if (!anchor || typeof anchor.getBoundingClientRect !== 'function' ||
+      typeof panel.getBoundingClientRect !== 'function') return;
+  const a = anchor.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth || 0;
+  const vh = document.documentElement.clientHeight || 0;
+  panel.style.minWidth = Math.max(PANEL_MIN_W, Math.round(a.width)) + 'px';
+  const w = panel.offsetWidth || a.width;
+  const h = panel.offsetHeight || 0;
+  let left = a.left;
+  if (vw) left = Math.max(8, Math.min(left, vw - 8 - w));
+  let top = a.bottom + 2;
+  if (vh && h) {
+    if (top + h > vh - 8) top = a.top - h - 2;
+    if (top + h > vh - 8) top = vh - 8 - h;
+    if (top < 8) top = 8;
+  }
+  panel.style.left = Math.round(left) + 'px';
+  panel.style.top = Math.round(top) + 'px';
+}
+
+function openPanel(panel, anchor) {
+  closeDropdowns();
+  panel.hidden = false;
+  placePanel(panel, anchor);
+}
+
+function enhanceSelect(sel, host, opts) {
+  const withIcon = !!(opts && opts.icons);
+  const wrap = host || document.createElement('div');
+  wrap.className = 'dd';
+  wrap.innerHTML = '';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'dd-btn';
+  if (opts && opts.label) btn.setAttribute('aria-label', opts.label);
+  const list = document.createElement('div');
+  list.className = 'dd-list';
+  list.hidden = true;
+  const optionOf = v => Array.from(sel.children).find(o => o.value === v) || null;
+  const paint = () => {
+    btn.textContent = '';
+    const cur = optionOf(sel.value);
+    if (withIcon && CATEGORY_ICON[sel.value]) btn.appendChild(categoryIconImg(sel.value, 14));
+    btn.appendChild(document.createTextNode(cur ? cur.textContent : ''));
+    list.innerHTML = '';
+    Array.from(sel.children).forEach(o => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'dd-opt' + (o.value === sel.value ? ' on' : '');
+      if (withIcon && CATEGORY_ICON[o.value]) item.appendChild(categoryIconImg(o.value, 14));
+      item.appendChild(document.createTextNode(o.textContent));
+      item.addEventListener('click', () => {
+        sel.value = o.value;
+        list.hidden = true;
+        paint();
+        fireSelectChange(sel);
+      });
+      list.appendChild(item);
+    });
+  };
+  btn.addEventListener('click', () => {
+    if (list.hidden) openPanel(list, btn); else closeDropdowns();
+  });
+  sel.addEventListener('change', paint);
+  wrap.appendChild(btn);
+  wrap.appendChild(list);
+  openPanels.add(list);
+  sel.hidden = true;
+  sel._dd = { paint };
+  paint();
+  return wrap;
+}
+
+/* 外部直接改 select 的值之后，同步下拉按钮上的文字 */
+function setSelectValue(sel, value) {
+  sel.value = value;
+  if (sel._dd) sel._dd.paint();
+}
+
+document.addEventListener('click', e => {
+  const t = e && e.target;
+  if (t && typeof t.closest === 'function' && (t.closest('.dd') || t.closest('.sc-count'))) return;
+  closeDropdowns();
+});
+/* 页面滚动时收起面板；在面板内部滚动不算，否则候选多时一滚就关 */
+document.addEventListener('scroll', e => {
+  const t = e && e.target;
+  if (t && typeof t.closest === 'function' && (t.closest('.dd-list') || t.closest('.cnt-panel'))) return;
+  closeDropdowns();
+}, true);
+let assistCats = ['工业物资', '战术装备', '收藏纪念', '日用服饰', '珠宝饰品', '音像文件'];
+let regions = [], regionSeq = 0;
+/* 箱体标记的撤销栈。覆盖标记的增删改与清空。 */
+let regionHistory = [];
+/* 连续标记模式：kind 为 'quality' 时只定品质，为 'category' 时定品类与品质 */
+let batchMode = null;
+
+/* 入栈一份区域快照；不给快照时存当前状态。栈上限 60 步。 */
+function pushRegionHistory(snapshot) {
+  regionHistory.push(snapshot === undefined ? JSON.stringify(regions) : snapshot);
+  if (regionHistory.length > 60) regionHistory.shift();
+}
+
+function undoRegion() {
+  if (!regionHistory.length) { showToast('没有可以撤销的标记操作'); return; }
+  regions = JSON.parse(regionHistory.pop());
+  editingRegion = null; modalSnapshot = null;
+  $('#regionModal').hidden = true;
+  bumpRegionsVersion();
+  paintGrid();
+  /* 撤销后的状态是用户明确要回到的状态，不重新自动固定 */
+  skipAutoFix = true;
+  updateStatTotals();
+  skipAutoFix = false;
+}
+
+function fillOptions(sel, values, labels) {
+  sel.innerHTML = '';
+  values.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = v;
+    o.textContent = labels ? labels[i] : v;
+    sel.appendChild(o);
+  });
+  if (sel._dd) sel._dd.paint();
+}
+
+function rectsOverlap(a, b) {
+  return a.r1 <= b.r2 && a.r2 >= b.r1 && a.c1 <= b.c2 && a.c2 >= b.c1;
+}
+function rectContains(outer, inner) {
+  return inner.r1 >= outer.r1 && inner.r2 <= outer.r2 && inner.c1 >= outer.c1 && inner.c2 <= outer.c2;
+}
+
+function renderBatchLabel() {
+  if (!batchMode) return;
+  const cat = batchMode.category === 'all' ? '品类未指定' : batchMode.category;
+  const q = batchMode.quality === 'all' ? '品质未指定' : batchMode.quality + ' 品质';
+  const shape = batchMode.shape === 'fixed' ? '轮廓固定' : '轮廓不固定';
+  $('#batchLabel').textContent = '框选后直接落定，不弹窗；框到已有标记上会更新它。当前：' +
+    cat + ' · ' + q + ' · ' + shape;
+}
+
+/* 进入连续标记模式：框选后直接落定，不弹浮动窗。品类、品质、轮廓三个维度各自可选。 */
+function enterBatch() {
+  batchMode = { category: 'all', quality: 'all', shape: 'fixed' };
+  const qSel = $('#batchQualityValue'), cSel = $('#batchCategoryValue'), sSel = $('#batchShapeValue');
+  const cats = Object.keys(CATEGORY_ICON);
+  fillOptions(qSel, ['all', 'C', 'B', 'A', 'S', 'Z'], ['未指定', 'C', 'B', 'A', 'S', 'Z']);
+  fillOptions(cSel, ['all', ...cats], ['未指定', ...cats]);
+  fillOptions(sSel, ['fixed', 'unknown'], ['固定（按框选）', '不固定（单格虚线）']);
+  setSelectValue(cSel, 'all');
+  setSelectValue(qSel, 'all');
+  setSelectValue(sSel, 'fixed');
+  renderBatchLabel();
+  $('#batchBar').hidden = false;
+  $('#batchToggle').textContent = '退出连续标记';
+  paintGrid();
+}
+
+/* 退出模式：只退出，统计表不动。数量要不要固定由「固定数量到统计表」单独决定。 */
+function exitBatch() {
+  if (!batchMode) return;
+  batchMode = null;
+  $('#batchBar').hidden = true;
+  $('#batchToggle').textContent = '连续标记';
+  paintGrid();
+}
+
+/* 把当前模式下指定的那个品质、那个品类在箱体里的标记件数写进统计表，作等式约束 */
+function fixBatchCount() {
+  if (!batchMode) return;
+  const targets = [];
+  if (batchMode.quality !== 'all') targets.push(['quality', batchMode.quality]);
+  if (batchMode.category !== 'all') targets.push(['category', batchMode.category]);
+  if (!targets.length) { showToast('先选品质或品类，再固定数量'); return; }
+  const notes = [];
+  targets.forEach(([group, value]) => {
+    const n = regions.filter(rg => group === 'quality' ? rg.quality === value : rg.category === value).length;
+    if (!n) { notes.push('箱体里没有「' + value + '」的标记'); return; }
+    let row = statRows.find(r => r.group === group && String(r.value) === String(value));
+    const existed = !!row;
+    if (!row) {
+      row = { id: ++statSeq, group, value, count: 0, total: 0, avg: 0, perCells: 0 };
+      statRows.push(row);
+    }
+    row.count = n;
+    notes.push('「' + value + '」共 ' + n + ' 件' + (existed ? '（覆盖原件数）' : ''));
+  });
+  renderStatRows();
+  showToast('已写入统计表：' + notes.join('；'));
+}
+
+/* 把当前模式的维度套到已有标记上；只覆盖模式里指定了的维度，其余保持原样 */
+function applyBatchAttrs(rg) {
+  let changed = false;
+  if (batchMode.category !== 'all' && rg.category !== batchMode.category) {
+    rg.category = batchMode.category; changed = true;
+  }
+  if (batchMode.quality !== 'all' && rg.quality !== batchMode.quality) {
+    rg.quality = batchMode.quality; changed = true;
+  }
+  if (rectSize(rg.rect) === 1) {
+    if (batchMode.shape === 'unknown' && rg.shape !== 'unknown') { rg.shape = 'unknown'; changed = true; }
+    if (batchMode.shape === 'fixed' && rg.shape === 'unknown') { rg.shape = '1x1'; changed = true; }
+  }
+  if (changed) rg.appliedId = null;
+  return changed;
+}
+
+/* 连续标记下处理一次框选：单击或盖住已有标记时更新它的属性，其余情况新建标记 */
+function applyBatchDrag(rect, hit) {
+  if (hit) {
+    const before = JSON.stringify(regions);
+    if (!applyBatchAttrs(hit)) { paintGrid(); showToast('这个标记已经是当前设置，没有改动'); return; }
+    pushRegionHistory(before);
+    bumpRegionsVersion();
+    paintGrid();
+    updateStatTotals();
+    showToast('已更新 1 个已有标记');
+    return;
+  }
+  const touching = regions.filter(rg => rectsOverlap(rect, rg.rect));
+  if (touching.length) {
+    const covered = touching.filter(rg => rectContains(rect, rg.rect));
+    if (!covered.length) {
+      showToast('框选范围只和已有标记重叠了一部分，没有更新');
+      paintGrid();
+      return;
+    }
+    const before = JSON.stringify(regions);
+    let n = 0;
+    covered.forEach(rg => { if (applyBatchAttrs(rg)) n++; });
+    if (!n) { paintGrid(); showToast('这些标记已经是当前设置，没有改动'); return; }
+    pushRegionHistory(before);
+    bumpRegionsVersion();
+    paintGrid();
+    updateStatTotals();
+    showToast('已更新 ' + n + ' 个已有标记');
+    return;
+  }
+  const area = rectSize(rect);
+  const w = rect.c2 - rect.c1 + 1, h = rect.r2 - rect.r1 + 1;
+  if (area > 1 && !shapeInCatalog(w, h)) {
+    showToast(catalog.length ? '图鉴里没有 ' + w + 'x' + h + ' 的藏品，这次选择已取消'
+      : '图鉴还没加载完，稍后再框选');
+    paintGrid();
+    return;
+  }
+  const shape = area > 1 ? w + 'x' + h : (batchMode.shape === 'fixed' ? '1x1' : 'unknown');
+  if (batchMode.category === 'all' && batchMode.quality === 'all' && shape === 'unknown') {
+    showToast('至少选一个品类或品质，或者把轮廓设为固定');
+    paintGrid();
+    return;
+  }
+  pushRegionHistory();
+  regions.push({ id: ++regionSeq, rect, category: batchMode.category,
+    quality: batchMode.quality, shape, value: 0 });
+  bumpRegionsVersion();
+  paintGrid();
+  updateStatTotals();
+}
+let dragAnchor = null, dragHover = null, dragging = false;
+let editingRegion = null;
+let regionsVersion = 0, occupiedCache = new Map(), modalSnapshot = null;
+let statRows = [], statSeq = 0;
+const STAT_GROUPS = {
+  quality: { label: '品质', values: ['Z', 'S', 'A', 'B', 'C'] },
+  category: { label: '品类', values: ['工业物资', '战术装备', '收藏纪念', '日用服饰', '珠宝饰品', '音像文件'] },
+  shape: { label: '占格数', values: [] }
+};
+
+function posOf(n) { return { r: Math.floor((n - 1) / COLS), c: (n - 1) % COLS }; }
+function indexOfPos(r, c) { return r * COLS + c + 1; }
+function rectOf(a, b) {
+  const pa = posOf(a), pb = posOf(b);
+  return { r1: Math.min(pa.r, pb.r), r2: Math.max(pa.r, pb.r),
+           c1: Math.min(pa.c, pb.c), c2: Math.max(pa.c, pb.c) };
+}
+function rectSize(rect) { return (rect.r2 - rect.r1 + 1) * (rect.c2 - rect.c1 + 1); }
+function regionLabel(rect) {
+  const a = indexOfPos(rect.r1, rect.c1), b = indexOfPos(rect.r2, rect.c2);
+  return a === b ? '第 ' + (rect.r1 + 1) + ' 行 ' + (rect.c1 + 1) + ' 列' :
+    '第 ' + (rect.r1 + 1) + ' 行 ' + (rect.c1 + 1) + ' 列 至 第 ' + (rect.r2 + 1) + ' 行 ' + (rect.c2 + 1) + ' 列';
+}
+function inRect(rect, n) {
+  const p = posOf(n);
+  return p.r >= rect.r1 && p.r <= rect.r2 && p.c >= rect.c1 && p.c <= rect.c2;
+}
+function shapeArea(shape) {
+  const m = /^(\d+)x(\d+)$/.exec(shape || '');
+  return m ? Number(m[1]) * Number(m[2]) : 0;
+}
+function shapeLabel(shape) {
+  if (!shape || shape === 'unknown') return '不固定';
+  const m = /^(\d+)x(\d+)$/.exec(shape);
+  return m ? m[1] + '×' + m[2] : '不固定';
+}
+
+function bumpRegionsVersion() { regionsVersion++; occupiedCache.clear(); }
+
+function occupiedByOthers(rg) {
+  const key = rg.id + '@' + regionsVersion;
+  if (occupiedCache.has(key)) return occupiedCache.get(key);
+  const set = new Set();
+  regions.forEach(other => {
+    if (other.id === rg.id) return;
+    for (let r = other.rect.r1; r <= other.rect.r2; r++) {
+      for (let c = other.rect.c1; c <= other.rect.c2; c++) set.add(indexOfPos(r, c));
+    }
+  });
+  occupiedCache.set(key, set);
+  return set;
+}
+
+function shapeDims(shape) {
+  const m = /^(\d+)x(\d+)$/.exec(shape || '');
+  return m ? { w: Number(m[1]), h: Number(m[2]) } : null;
+}
+
+function placementExists(n, w, h, occupied) {
+  const p = posOf(n);
+  if (!(w > 0 && h > 0) || w > COLS || h > ROWS) return false;
+  const rMin = Math.max(0, p.r - h + 1), rMax = Math.min(p.r, ROWS - h);
+  const cMin = Math.max(0, p.c - w + 1), cMax = Math.min(p.c, COLS - w);
+  for (let r0 = rMin; r0 <= rMax; r0++) {
+    for (let c0 = cMin; c0 <= cMax; c0++) {
+      let free = true;
+      for (let r = r0; r < r0 + h && free; r++) {
+        for (let c = c0; c < c0 + w; c++) {
+          if (occupied.has(indexOfPos(r, c))) { free = false; break; }
+        }
+      }
+      if (free) return true;
+    }
+  }
+  return false;
+}
+
+/* 区域能不能摆下这件物品。多格框选与已固定的轮廓按宽高严格比对；
+   只有轮廓不固定的单格标记才允许物品向右或向下任一方向延伸。 */
+function shapeFeasible(rg, shape, occupied) {
+  const dims = shapeDims(shape);
+  if (!dims) return false;
+  const rect = rg.rect;
+  if (rectSize(rect) > 1) {
+    const rw = rect.c2 - rect.c1 + 1, rh = rect.r2 - rect.r1 + 1;
+    if (dims.w !== rw || dims.h !== rh) return false;
+    for (let r = rect.r1; r <= rect.r2; r++) {
+      for (let c = rect.c1; c <= rect.c2; c++) {
+        if (occupied.has(indexOfPos(r, c))) return false;
+      }
+    }
+    return true;
+  }
+  const n = indexOfPos(rect.r1, rect.c1);
+  if (rg.shape !== 'unknown') {
+    const fixed = shapeDims(rg.shape);
+    return !!fixed && dims.w === fixed.w && dims.h === fixed.h &&
+      placementExists(n, fixed.w, fixed.h, occupied);
+  }
+  return placementExists(n, dims.w, dims.h, occupied) ||
+    placementExists(n, dims.h, dims.w, occupied);
+}
+
+function statConstraintMap() {
+  const map = { quality: {}, category: {}, shape: {} };
+  statRows.forEach(row => {
+    const c = row.calc || statCalc(row);
+    if (!c.n && !c.total) return;
+    const value = String(row.value);
+    const slot = map[row.group][value] || { count: 0, cells: 0, total: 0 };
+    slot.count += c.n;
+    slot.cells += c.cells;
+    slot.total += c.total;
+    map[row.group][value] = slot;
+  });
+  return map;
+}
+
+function statAttrOfItem(item, group) {
+  if (group === 'quality') return item.quality;
+  if (group === 'category') return item.category;
+  return String(shapeArea(item.shape));
+}
+
+function statAttrOfRegion(rg, group) {
+  const applied = rg.appliedId ? catalog.find(x => x.id === rg.appliedId) : null;
+  if (applied) return statAttrOfItem(applied, group);
+  if (group === 'quality') return rg.quality === 'all' ? null : rg.quality;
+  if (group === 'category') return rg.category === 'all' ? null : rg.category;
+  return rg.shape === 'unknown' ? null : String(shapeArea(rg.shape));
+}
+
+function statUsage(group, value, excludeId) {
+  let count = 0, cells = 0;
+  regions.forEach(rg => {
+    if (rg.id === excludeId) return;
+    if (statAttrOfRegion(rg, group) !== value) return;
+    count++;
+    cells += rectSize(rg.rect);
+  });
+  return { count, cells };
+}
+
+function statMissingCount(group) {
+  const need = {};
+  statRows.forEach(row => {
+    if (row.group !== group) return;
+    const c = row.calc || statCalc(row);
+    const value = String(row.value);
+    need[value] = (need[value] || 0) + c.n;
+  });
+  if (!Object.keys(need).length) return 0;
+  const have = {};
+  let unknown = 0;
+  regions.forEach(rg => {
+    const attr = statAttrOfRegion(rg, group);
+    if (attr == null) unknown++;
+    else have[String(attr)] = (have[String(attr)] || 0) + 1;
+  });
+  let missing = 0;
+  Object.entries(need).forEach(([value, n]) => {
+    missing += Math.max(0, n - (have[value] || 0));
+  });
+  return Math.max(0, missing - unknown);
+}
+
+function statAllowsItem(rg, item) {
+  const cons = statConstraintMap();
+  const groups = [['quality', item.quality], ['category', item.category],
+    ['shape', String(shapeArea(item.shape))]];
+  for (const [group, value] of groups) {
+    const c = cons[group][value];
+    if (!c) continue;
+    const used = statUsage(group, value, rg.id);
+    if (c.count > 0 && used.count + 1 > c.count) return false;
+    if (c.cells > 0 && used.cells + shapeArea(item.shape) > c.cells) return false;
+  }
+  return true;
+}
+
+/* 品质已饱和：统计表里用户填了件数，箱体里该品质已标记的件数不少于它。
+   这一档已经全部揭示，剩余空格不能再放它，图鉴里这一档的物品不参与剩余计算。
+   同一品质有多行时按合并后的件数算，不能逐行判，否则两行各判一次会把上界压得比等式还低。 */
+function saturatedQualities() {
+  const marked = {};
+  regions.forEach(rg => {
+    if (rg.quality !== 'all') marked[rg.quality] = (marked[rg.quality] || 0) + 1;
+  });
+  const need = {};
+  statRows.forEach(row => {
+    if (row.group !== 'quality') return;
+    const c = row.calc || statCalc(row);
+    if (!c.n) return;
+    const slot = need[row.value] || (need[row.value] = { n: 0, fixed: false });
+    slot.n += c.n;
+    if ((Number(row.count) || 0) > 0) slot.fixed = true;   /* 只有用户填的件数才作等式 */
+  });
+  const out = {};
+  Object.entries(need).forEach(([q, slot]) => {
+    const have = marked[q] || 0;
+    if (slot.fixed && have >= slot.n) out[q] = have;
+  });
+  return out;
+}
+
+/* 图鉴里满足区域品类、品质、轮廓三项条件的条目；未指定的条件不参与过滤 */
+function catalogByRegionAttrs(rg) {
+  return catalog.filter(item =>
+    (rg.category === 'all' || item.category === rg.category) &&
+    (rg.quality === 'all' || item.quality === rg.quality) &&
+    (rg.shape === 'unknown' || rg.shape === item.shape));
+}
+
+function regionMatchesRaw(rg) {
+  if (!catalog.length) return [];
+  const seen = new Set();
+  const sat = saturatedQualities();
+  return catalogByRegionAttrs(rg)
+    .filter(item => statAllowsItem(rg, item))
+    /* 区域本身已指定品质时不能排除，否则一个都选不出来 */
+    .filter(item => rg.quality !== 'all' || !sat[item.quality])
+    .filter(item => {
+      const key = [item.category, item.quality, item.shape, item.value].join('|');
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+}
+
+function regionMatches(rg) {
+  const raw = regionMatchesRaw(rg);
+  if (!raw.length) return [];
+  const occupied = occupiedByOthers(rg);
+  return raw.filter(item => shapeFeasible(rg, item.shape, occupied));
+}
+
+function isRegionMeaningful(rg) {
+  return rg.category !== 'all' || rg.quality !== 'all' || rg.shape !== 'unknown' ||
+    (Number(rg.value) || 0) > 0 || !!rg.appliedId;
+}
+
+function resolveRegionItem(rg) {
+  const matched = regionMatches(rg);
+  if (!matched.length) return null;
+  const manual = Number(rg.value) || 0;
+  if (rg.appliedId) {
+    const applied = matched.find(x => x.id === rg.appliedId);
+    if (applied && (!manual || Number(applied.value) === manual)) return applied;
+  }
+  if (manual > 0) {
+    const byValue = matched.filter(x => Number(x.value) === manual);
+    if (byValue.length === 1) return byValue[0];
+  }
+  return matched.length === 1 ? matched[0] : null;
+}
+
+function fitRectToShape(rg, shape) {
+  const dims = shapeDims(shape);
+  if (!dims) return null;
+  const w = dims.w, h = dims.h;
+  if (w > COLS || h > ROWS) return null;
+  const occupied = occupiedByOthers(rg);
+  const ar = rg.rect.r1, ac = rg.rect.c1;
+  let best = null;
+  for (let r = 0; r <= ROWS - h; r++) {
+    for (let c = 0; c <= COLS - w; c++) {
+      let free = true;
+      for (let rr = r; rr < r + h && free; rr++) {
+        for (let cc = c; cc < c + w; cc++) {
+          if (occupied.has(indexOfPos(rr, cc))) { free = false; break; }
+        }
+      }
+      if (!free) continue;
+      const covers = ar >= r && ar < r + h && ac >= c && ac < c + w;
+      const dist = (r - ar) * (r - ar) + (c - ac) * (c - ac);
+      if (!best || (covers && !best.covers) ||
+          (covers === best.covers && dist < best.dist)) {
+        best = { r, c, covers, dist };
+      }
+    }
+  }
+  return best ? { r1: best.r, r2: best.r + h - 1, c1: best.c, c2: best.c + w - 1 } : null;
+}
+
+function fitRectToResolved(rg) {
+  const item = resolveRegionItem(rg);
+  if (!item) return false;
+  const dims = shapeDims(item.shape);
+  if (!dims) return false;
+  const w = rg.rect.c2 - rg.rect.c1 + 1, h = rg.rect.r2 - rg.rect.r1 + 1;
+  if (w === dims.w && h === dims.h) return false;
+  const fitted = fitRectToShape(rg, item.shape);
+  if (!fitted) return false;
+  rg.rect = fitted;
+  bumpRegionsVersion();
+  return true;
+}
+
+function applyRegionCandidate(rg, item) {
+  rg.category = item.category;
+  rg.quality = item.quality;
+  rg.shape = item.shape;
+  rg.value = Number(item.value) || 0;
+  rg.appliedId = item.id;
+  const fitted = fitRectToShape(rg, item.shape);
+  if (fitted) { rg.rect = fitted; bumpRegionsVersion(); }
+  updateModalPos(rg);
+  $('#modalValue').value = String(rg.value);
+  renderModalFields(rg);
+  refreshRegionModal(rg);
+  updateStatTotals();
+}
+
+function buildAssistGrid() {
+  const grid = $('#assistGrid');
+  grid.innerHTML = '';
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const n = indexOfPos(r, c);
+      const cell = document.createElement('button');
+      cell.className = 'wcell'; cell.dataset.n = n; cell.textContent = n;
+      cell.addEventListener('pointerdown', () => {
+        dragging = true; dragAnchor = n; dragHover = n; paintGrid();
+      });
+      cell.addEventListener('pointerenter', () => {
+        if (!dragging) return;
+        dragHover = n; paintGrid();
+      });
+      grid.appendChild(cell);
+    }
+  }
+  paintGrid();
+}
+
+function paintGrid() {
+  const cells = $$('#assistGrid .wcell');
+  const preview = dragging && dragAnchor && dragHover ? rectOf(dragAnchor, dragHover) : null;
+  cells.forEach(cell => {
+    const n = Number(cell.dataset.n);
+    cell.className = 'wcell' + (preview && inRect(preview, n) ? ' preview' : '');
+    cell.textContent = String(n);
+  });
+
+  /* 每个区域画成完整的一块：外框、底色、图标都在区域层上，
+     区域内部的格子不各自画边框，避免看不出是一件物品还是多格。 */
+  const grid = $('#assistGrid');
+  ['.region-layer', '.region-icon', '.region-cat'].forEach(sel => {
+    grid.querySelectorAll(sel).forEach(el => el.remove());
+  });
+  const area = rg => (rg.rect.r1 + 1) + ' / ' + (rg.rect.c1 + 1) + ' / ' +
+    (rg.rect.r2 + 2) + ' / ' + (rg.rect.c2 + 2);
+  regions.forEach(rg => {
+    const resolved = resolveRegionItem(rg);
+    const layer = document.createElement('div');
+    layer.className = 'region-layer';
+    if (rg.shape === 'unknown') layer.className += ' uncertain';
+    if (rg.quality !== 'all') layer.className += ' ' + QUALITY_CLASS[rg.quality];
+    if (resolved) layer.className += ' filled';
+    layer.style.gridArea = area(rg);
+    grid.appendChild(layer);
+
+    if (resolved && resolved.icon) {
+      const img = document.createElement('img');
+      img.className = 'region-icon';
+      img.src = resolved.icon;
+      img.alt = '';
+      img.draggable = false;
+      img.style.gridArea = area(rg);
+      grid.appendChild(img);
+      return;
+    }
+    /* 品类已知但具体物品未定：正中放一个浅色品类图标 */
+    if (rg.category !== 'all' && CATEGORY_ICON[rg.category]) {
+      const cat = document.createElement('img');
+      cat.className = 'region-cat';
+      cat.src = CATEGORY_ICON[rg.category];
+      cat.alt = rg.category;
+      cat.draggable = false;
+      cat.style.gridArea = area(rg);
+      grid.appendChild(cat);
+    }
+  });
+}
+
+function finishDrag() {
+  if (!dragging || !dragAnchor || !dragHover) { dragging = false; return; }
+  const anchor = dragAnchor, hover = dragHover;
+  dragging = false; dragAnchor = null; dragHover = null;
+  const hit = anchor === hover ? regions.filter(rg => inRect(rg.rect, anchor)).pop() : null;
+  /* 连续标记模式下单击已有标记是更新它，不弹浮动窗 */
+  if (hit && !batchMode) { openRegionModal(hit); return; }
+  const rect = rectOf(anchor, hover);
+  if (batchMode) { applyBatchDrag(rect, hit); return; }
+  const occupied = occupiedByOthers({ id: -1 });
+  let overlap = false;
+  for (let r = rect.r1; r <= rect.r2 && !overlap; r++) {
+    for (let c = rect.c1; c <= rect.c2; c++) {
+      if (occupied.has(indexOfPos(r, c))) { overlap = true; break; }
+    }
+  }
+  if (overlap) { paintGrid(); return; }
+  const area = rectSize(rect);
+  const w = rect.c2 - rect.c1 + 1, h = rect.r2 - rect.r1 + 1;
+  const autoShape = w + 'x' + h;
+  /* 图鉴里没有这个形状：这次选择无效，直接清掉并说明原因，不弹浮动窗 */
+  if (area > 1 && !shapeInCatalog(w, h)) {
+    showToast(catalog.length ? '图鉴里没有 ' + autoShape + ' 的藏品，这次选择已取消'
+      : '图鉴还没加载完，稍后再框选');
+    paintGrid();
+    return;
+  }
+  pushRegionHistory();
+  const rg = { id: ++regionSeq, rect, category: 'all', quality: 'all',
+    shape: area > 1 ? autoShape : 'unknown',
+    value: 0 };
+  regions.push(rg);
+  bumpRegionsVersion();
+  openRegionModal(rg, true);
+}
+
+function assistCandidates(V) {
+  /* 零与负数没有候选：容差口径下 0 会让每一件都算通过 */
+  if (!(V > 0)) return [];
+  const out = [];
+  for (let n = ASSIST_MIN; n <= ASSIST_MAX; n++) {
+    const c = avgCandidate(n, V);
+    if (c.ok) out.push({ n: c.n, rounded: c.rounded, reverse: c.reverse, err: c.err });
+  }
+  return out;
+}
+
+function renderModalFields(rg) {
+  const box = $('#modalFields');
+  box.innerHTML = '';
+  const multi = rectSize(rg.rect) > 1;
+  [['品类', 'category', [['all', '未指定'], ...assistCats.map(c => [c, c])]],
+   ['品质', 'quality', [['all', '未指定'], ...QUALITY_ORDER.map(q => [q, QUALITY_LABELS[q]])]],
+   ['轮廓', 'shape', SHAPE_OPTIONS]].forEach(([label, key, opts]) => {
+    const wrap = document.createElement('div');
+    const lab = document.createElement('label'); lab.textContent = label;
+    const sel = document.createElement('select');
+    const current = key === 'shape' ? (rg.shape === 'unknown' ? 'unknown' : 'fixed') : rg[key];
+    opts.forEach(([v, text]) => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = text; o.selected = String(v) === String(current);
+      sel.appendChild(o);
+    });
+    if (key === 'shape' && multi) sel.disabled = true;
+    sel.addEventListener('change', () => {
+      if (key === 'shape') rg.shape = sel.value === 'fixed' ? '1x1' : 'unknown';
+      else rg[key] = sel.value;
+      rg.appliedId = null;
+      fitRectToResolved(rg);
+      updateModalPos(rg);
+      refreshRegionModal(rg);
+      updateStatTotals();
+    });
+    wrap.appendChild(lab);
+    wrap.appendChild(sel);
+    if (key === 'category') {
+      /* 品类下拉的选项里带图标：原生 select 留在 DOM 里作值载体，旁边挂一个等价下拉 */
+      const host = document.createElement('div');
+      enhanceSelect(sel, host, { icons: true, label: '品类' });
+      wrap.appendChild(host);
+    }
+    box.appendChild(wrap);
+  });
+}
+
+function renderModalItems(rg) {
+  const box = $('#modalItems');
+  box.innerHTML = '';
+  const matched = regionMatches(rg);
+  if (!matched.length) {
+    const s = document.createElement('div');
+    s.className = 'note'; s.textContent = '当前条件下没有匹配的藏品。';
+    box.appendChild(s); return;
+  }
+  const resolved = resolveRegionItem(rg);
+  matched.forEach(item => {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'modal-item' + (resolved && resolved.id === item.id ? ' on' : '');
+    if (item.icon) {
+      const img = document.createElement('img');
+      img.src = item.icon; row.appendChild(img);
+    }
+    const text = document.createElement('span');
+    text.textContent = '';
+    appendCategoryLabel(text, item.category, 13);
+    text.appendChild(document.createTextNode(' · ' + item.quality + ' · ' + shapeLabel(item.shape) + ' · '));
+    const b = document.createElement('b');
+    b.textContent = fmt(item.value, 2);
+    text.appendChild(b); row.appendChild(text);
+    row.addEventListener('click', () => applyRegionCandidate(rg, item));
+    box.appendChild(row);
+  });
+}
+
+function refreshRegionModal(rg) {
+  const raw = regionMatchesRaw(rg);
+  const matched = regionMatches(rg);
+  const excluded = raw.length - matched.length;
+  const vals = matched.map(i => i.value);
+  const range = !vals.length ? '无匹配' :
+    (Math.min(...vals) === Math.max(...vals) ? fmt(Math.min(...vals), 2) :
+      fmt(Math.min(...vals), 2) + ' ~ ' + fmt(Math.max(...vals), 2));
+  const tag = resolveRegionItem(rg) ? '已唯一确定' : (vals.length ? '未唯一确定' : '无匹配');
+  $('#modalMatch').textContent = tag + ' · 匹配 ' + matched.length + ' 种' +
+    (excluded > 0 ? ' · 占格排除 ' + excluded + ' 种' : '') + ' · 价值区间 ' + range;
+  renderModalItems(rg);
+}
+
+function snapshotRegion(rg, isNew) {
+  const existed = regions.some(x => x.id === rg.id);
+  modalSnapshot = {
+    existed, isNew: !!isNew,
+    data: {
+      id: rg.id, rect: { ...rg.rect }, category: rg.category, quality: rg.quality,
+      shape: rg.shape, value: rg.value, appliedId: rg.appliedId || null
+    }
+  };
+}
+
+function removeRegionById(id) {
+  const before = regions.length;
+  pushRegionHistory();
+  regions = regions.filter(x => x.id !== id);
+  if (regions.length !== before) bumpRegionsVersion();
+}
+
+function restoreRegionSnapshot(mode) {
+  if (!modalSnapshot) return;
+  const { existed, isNew, data } = modalSnapshot;
+  const current = regions.find(x => x.id === data.id);
+  if (!existed || isNew || mode === 'remove') {
+    removeRegionById(data.id);
+  } else if (current) {
+    current.rect = { ...data.rect };
+    current.category = data.category;
+    current.quality = data.quality;
+    current.shape = data.shape;
+    current.value = data.value;
+    current.appliedId = data.appliedId;
+  }
+  modalSnapshot = null;
+}
+
+function closeRegionModal(discard, mode) {
+  if (discard) restoreRegionSnapshot(mode);
+  else modalSnapshot = null;
+  $('#regionModal').hidden = true;
+  editingRegion = null;
+  updateStatTotals();
+}
+
+/* 「完成」一律保留标记：哪怕品类、品质、轮廓都没指定，「这里有物品」本身就是信息，
+   它决定填满区间与总占格数。取消或 ESC 才丢弃新建的标记。 */
+function confirmRegionModal() {
+  closeRegionModal(false);
+}
+
+function updateModalPos(rg) {
+  const outline = rg.shape === 'unknown' ? '轮廓不固定' : '轮廓固定 ' + shapeLabel(rg.shape);
+  const bare = isRegionMeaningful(rg) ? '' : ' · 未指定属性，只记这里有物品';
+  $('#modalPos').textContent = regionLabel(rg.rect) + ' · 覆盖 ' + rectSize(rg.rect) + ' 格 · ' + outline + bare;
+}
+
+function openRegionModal(rg, isNew) {
+  editingRegion = rg;
+  snapshotRegion(rg, isNew);
+  updateModalPos(rg);
+  $('#modalValue').value = String(rg.value || 0);
+  renderModalFields(rg);
+  refreshRegionModal(rg);
+  $('#regionModal').hidden = false;
+  updateStatTotals();
+  /* 聚焦到窗体而不是输入框：键盘焦点留在窗内，同时移动端不会弹出软键盘。
+     选完区域多数情况只需确认轮廓或种类，不需要立刻打字。 */
+  const focusTarget = $('#regionModalBox');
+  if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
+}
+
+function renderEstimate() {
+  const cells = regions.reduce((sum, rg) => sum + rectSize(rg.rect), 0);
+  let constrained = 0, confirmed = 0;
+  regions.forEach(rg => {
+    if (regionMatches(rg).length !== regionMatchesRaw(rg).length) constrained++;
+    if (resolveRegionItem(rg)) confirmed++;
+  });
+  $('#regionSummary').textContent = '已标记 ' + regions.length + ' 件，覆盖 ' + cells + ' 格 · ' +
+    confirmed + ' 件已确定' + (constrained ? ' · ' + constrained + ' 件受约束' : '');
+}
+
+function renderRegions() { updateStatTotals(); }
+
+document.addEventListener('pointerup', finishDrag);
+document.addEventListener('pointercancel', finishDrag);
+document.addEventListener('pointermove', event => {
+  if (!dragging || !event || typeof document.elementFromPoint !== 'function') return;
+  const el = document.elementFromPoint(event.clientX, event.clientY);
+  if (!el || !el.dataset || !el.dataset.n) return;
+  const n = Number(el.dataset.n);
+  if (n !== dragHover) { dragHover = n; paintGrid(); }
+});
+document.addEventListener('keydown', event => {
+  if (!$('#regionModal').hidden && event) {
+    if (event.key === 'Enter') { event.preventDefault(); confirmRegionModal(); }
+    else if (event.key === 'Escape') { event.preventDefault(); closeRegionModal(true); }
+  }
+});
+$('#regionClose').addEventListener('click', () => closeRegionModal(true));
+$('#regionConfirm').addEventListener('click', confirmRegionModal);
+$('#regionDelete').addEventListener('click', () => {
+  if (editingRegion) removeRegionById(editingRegion.id);
+  closeRegionModal(false);
+});
+$('#undoRegion').addEventListener('click', undoRegion);
+$('#batchToggle').addEventListener('click', () => {
+  if (batchMode) exitBatch(); else enterBatch();
+});
+$('#batchExit').addEventListener('click', exitBatch);
+$('#batchFixCount').addEventListener('click', fixBatchCount);
+$('#batchQualityValue').addEventListener('change', () => {
+  if (!batchMode) return;
+  batchMode.quality = $('#batchQualityValue').value;
+  renderBatchLabel();
+});
+$('#batchCategoryValue').addEventListener('change', () => {
+  if (!batchMode) return;
+  batchMode.category = $('#batchCategoryValue').value;
+  renderBatchLabel();
+});
+$('#batchShapeValue').addEventListener('change', () => {
+  if (!batchMode) return;
+  batchMode.shape = $('#batchShapeValue').value;
+  renderBatchLabel();
+});
+$('#clearRegions').addEventListener('click', () => {
+  pushRegionHistory();
+  regions = []; editingRegion = null; modalSnapshot = null;
+  bumpRegionsVersion();
+  dragging = false; dragAnchor = null; dragHover = null;
+  $('#regionModal').hidden = true;
+  updateStatTotals();
+});
+$('#modalValue').addEventListener('input', () => {
+  const rg = editingRegion;
+  if (!rg) return;
+  rg.value = Number($('#modalValue').value) || 0;
+  if (rg.appliedId) {
+    const applied = catalog.find(x => x.id === rg.appliedId);
+    if (!applied || Number(applied.value) !== rg.value) rg.appliedId = null;
+  }
+  fitRectToResolved(rg);
+  updateModalPos(rg);
+  refreshRegionModal(rg);
+  updateStatTotals();
+});
+/* 局内统计表：每行一个独立种类，件数按本行数据自动反推 */
+/* 箱体里已标记且落在该分组内的件数。候选件数不可能少于它，否则与已看到的物品矛盾。 */
+function statMarkedCount(row) {
+  const key = String(row.value);
+  if (row.group === 'quality') return regions.filter(rg => rg.quality === key).length;
+  if (row.group === 'category') return regions.filter(rg => rg.category === key).length;
+  if (row.group === 'shape') {
+    return regions.filter(rg => {
+      const d = shapeDims(rg.shape);
+      return d && String(d.w * d.h) === key;
+    }).length;
+  }
+  return 0;
+}
+
+function statCandidates(row) {
+  const T = Number(row.total) || 0, V = Number(row.avg) || 0;
+  let out;
+  if (T > 0) {
+    out = [];
+    for (let n = ASSIST_MIN; n <= ASSIST_MAX; n++) {
+      const shown = Math.round((T / n) * 100) / 100;
+      const back = Math.round(n * shown / 50) * 50;
+      const ok = strictRound ? Math.abs(back - T) < 0.001
+        : Math.abs(back / n - shown) < LOOSE_TOL;
+      if (ok) out.push({ n, total: T, avg: shown });
+    }
+  } else {
+    out = V > 0 ? assistCandidates(V).map(c => ({
+      n: c.n, total: c.rounded, avg: c.reverse, err: c.err
+    })) : [];
+  }
+  /* 两类排除：箱体已标记件数比候选多时自动排除；用户手动排除的记在 row.excluded 里。
+     自动排除来自已看到的事实，不可手动恢复；手动排除可以再点一次恢复。 */
+  const marked = statMarkedCount(row);
+  const manual = new Set((row.excluded || []).map(Number));
+  return out.map(c => ({ ...c, autoOut: c.n < marked, userOut: manual.has(c.n) }));
+}
+
+function statCalc(row) {
+  const all = statCandidates(row);
+  const cands = all.filter(c => !c.autoOut && !c.userOut);
+  /* 用户填了件数就是确定的事实，优先采用；自动排除只影响未填件数时选哪个候选。
+     手动排除是明确意图，即使填了件数也尊重。 */
+  const filled = (Number(row.count) || 0) > 0;
+  const manualOut = (row.excluded || []).map(Number).includes(Number(row.count));
+  const chosen = filled && !manualOut
+    ? (all.find(c => c.n === Number(row.count)) || { n: Number(row.count), total: 0, avg: 0 })
+    : (cands.find(c => c.n === row.count) || cands[0] || null);
+  const n = chosen ? chosen.n : 0;
+  const per = row.group === 'shape' ? Number(row.value) : (Number(row.perCells) || 0);
+  return {
+    cands, all, n,
+    total: chosen ? chosen.total : 0,
+    avg: chosen ? chosen.avg : 0,
+    cells: n && per ? n * per : 0
+  };
+}
+
+function setStatNum(el, text) {
+  el.textContent = text;
+  el.classList.toggle('blank', text === '—');
+}
+
+function refreshStatRow(row) {
+  const c = statCalc(row);
+  row.calc = c;
+  /* 没填的字段直接显示推算值：件数取第一个可用候选，总价值与平均单价互相反算。
+     显示不等于固定，只有用户自己填的才作等式。 */
+  const autoCount = !(Number(row.count) || 0) && c.n ? String(c.n) : '';
+  const autoTotal = !row.total && c.total ? String(Math.round(c.total * 100) / 100) : '';
+  const autoAvg = !row.avg && c.avg ? String(Math.round(c.avg * 100) / 100) : '';
+  row.els.count.value = (Number(row.count) || 0) ? String(row.count) : autoCount;
+  row.els.count.classList.toggle('auto', !!autoCount);
+  row.els.count.title = autoCount ? '自动推算：第一个可用候选。直接输入或在下拉里挑选即可固定' : '';
+  if (row.els.totalInput) {
+    row.els.totalInput.value = row.total ? String(row.total) : autoTotal;
+    row.els.totalInput.classList.toggle('auto', !!autoTotal);
+    row.els.totalInput.title = autoTotal ? '自动推算。直接输入即可固定' : '';
+  }
+  if (row.els.avgInput) {
+    row.els.avgInput.value = row.avg ? String(row.avg) : autoAvg;
+    row.els.avgInput.classList.toggle('auto', !!autoAvg);
+    row.els.avgInput.title = autoAvg ? '自动推算。直接输入即可固定' : '';
+  }
+  const cb = row.els.cands;
+  cb.innerHTML = '';
+  const auto = document.createElement('button');
+  auto.type = 'button';
+  auto.className = 'cnt-auto' + (!(Number(row.count) || 0) ? ' on' : '');
+  auto.textContent = '自动（取最小的可用候选）';
+  auto.addEventListener('click', () => {
+    row.count = 0; row.els.count.value = '';
+    refreshStatRow(row); updateStatTotals();
+  });
+  cb.appendChild(auto);
+  if (!c.all.length) {
+    const tip = document.createElement('div');
+    tip.className = 'cnt-empty';
+    tip.textContent = '填了总价值或平均单价之后，这里列出可能的件数。';
+    cb.appendChild(tip);
+  }
+  c.all.forEach(x => {
+    const off = x.autoOut || x.userOut;
+    const line = document.createElement('div');
+    line.className = 'cnt-opt' + (x.n === c.n && !off ? ' on' : '') + (off ? ' off' : '');
+    const pick = document.createElement('button');
+    pick.type = 'button';
+    pick.className = 'cnt-pick';
+    pick.textContent = String(x.n);
+    pick.title = x.autoOut ? '箱体里已标记 ' + statMarkedCount(row) + ' 件，件数不可能更少'
+      : (x.userOut ? '已排除，先恢复才能采用' : '采用 ' + x.n + ' 件');
+    pick.addEventListener('click', () => {
+      if (off) return;
+      row.count = x.n;
+      row.els.count.value = String(x.n);
+      refreshStatRow(row); updateStatTotals();
+    });
+    const meta = document.createElement('span');
+    meta.className = 'cnt-meta';
+    meta.textContent = x.total ? '总价 ' + fmt(x.total, 2) + ' · 单价 ' + fmt(x.avg, 2) : '';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cnt-x';
+    toggle.textContent = x.userOut ? '恢复' : '排除';
+    toggle.disabled = !!x.autoOut;
+    toggle.title = x.autoOut ? '箱体里已标记 ' + statMarkedCount(row) + ' 件，件数不可能更少'
+      : (x.userOut ? '恢复这个候选' : '排除这个候选');
+    toggle.addEventListener('click', () => {
+      if (x.autoOut) return;
+      const list = row.excluded || (row.excluded = []);
+      const i = list.indexOf(x.n);
+      if (i >= 0) list.splice(i, 1); else list.push(x.n);
+      refreshStatRow(row); updateStatTotals();
+    });
+    line.appendChild(pick); line.appendChild(meta); line.appendChild(toggle);
+    cb.appendChild(line);
+  });
+  setStatNum(row.els.total, c.total ? fmt(c.total, 2) : '—');
+  setStatNum(row.els.avg, c.avg ? fmt(c.avg, 2) : '—');
+  setStatNum(row.els.cells, c.cells ? fmt(c.cells, 0) : '—');
+}
+
+function statRegionAttrs(rg) {
+  const resolved = resolveRegionItem(rg);
+  if (resolved) return {
+    quality: statAttrOfItem(resolved, 'quality'),
+    category: statAttrOfItem(resolved, 'category'),
+    shape: statAttrOfItem(resolved, 'shape'),
+    resolved
+  };
+  return {
+    quality: rg.quality === 'all' ? null : rg.quality,
+    category: rg.category === 'all' ? null : rg.category,
+    shape: rg.shape === 'unknown' ? null : String(shapeArea(rg.shape)),
+    resolved: null
+  };
+}
+
+function regionPool(rg) {
+  if (!catalog.length) return [];
+  const occupied = occupiedByOthers(rg);
+  return catalogByRegionAttrs(rg)
+    .filter(item => shapeFeasible(rg, item.shape, occupied));
+}
+
+function regionValueRange(rg) {
+  const attrs = statRegionAttrs(rg);
+  if (attrs.resolved) return [attrs.resolved.value, attrs.resolved.value];
+  // 单价区间只看这一件自身的属性，不受表格件数配额影响；
+  // 配额只决定它算在已知总额行内还是算作行外额外物品。
+  let vals = regionPool(rg).map(x => x.value);
+  if (!vals.length && rg.category !== 'all') {
+    const relaxed = Object.assign({}, rg, { category: 'all' });
+    vals = regionPool(relaxed).map(x => x.value);
+  }
+  // 轮廓组合在图鉴里不存在时，品质仍是可信的强约束，退到品质最低值，避免下限被算成 0
+  if (!vals.length && rg.quality !== 'all') {
+    vals = catalog.filter(x => x.quality === rg.quality).map(x => x.value);
+  }
+  const manual = Number(rg.value) || 0;
+  if (!vals.length) return manual > 0 ? [manual, manual] : [0, 0];
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  // 手工填写的价值落在候选区间内时按已知值计入，越界视为笔误，仍用候选区间
+  if (manual > 0 && manual >= lo && manual <= hi) return [manual, manual];
+  return [lo, hi];
+}
+
+
+let lowerTimer = null;
+function scheduleLowerSolve() {
+  clearTimeout(lowerTimer);
+  lowerTimer = setTimeout(runLowerSolve, 120);
+}
+
+function runLowerSolve() {
+  const hasInput = regions.length || statRows.length;
+  /* 图鉴还没到、也没有任何输入时不进求解：空图鉴会把种类表建成空的缓存，
+     等图鉴到达后整页都会误报「图鉴里没有这样的物品」。 */
+  if (!catalog.length || !hasInput) {
+    [['markedLowerValue', 'markedLowerNote'], ['fullLowerValue', 'fullLowerNote']].forEach(([v, n]) => {
+      const valEl = $('#' + v), noteEl = $('#' + n);
+      if (!valEl) return;
+      valEl.textContent = '—';
+      noteEl.textContent = hasInput ? '图鉴没加载，算不出来' : '';
+    });
+    return;
+  }
+  const fillCard = (valId, noteId, r, filled) => {
+    const valEl = $('#' + valId), noteEl = $('#' + noteId);
+    if (!valEl) return;
+    if (!hasInput) { valEl.textContent = '—'; noteEl.textContent = ''; return; }
+    if (!catalog.length) { valEl.textContent = '—'; noteEl.textContent = '图鉴没加载，算不出来'; return; }
+    if (r.infeasible) {
+      valEl.textContent = '—';
+      noteEl.textContent = lowerConflictNote(r.conflict);
+      return;
+    }
+    if (r.v === null) { valEl.textContent = '—'; noteEl.textContent = '情况太复杂算不出来'; return; }
+    /* 节点预算用尽时 v 只是找到的一个可行解，比真实最小值高，不能当最低总价显示；
+       这时给线性松弛界，它是合法下界。 */
+    const shown = r.proven ? r.v : r.lpBound;
+    if (shown === null || shown === undefined) { valEl.textContent = '—'; noteEl.textContent = '情况太复杂算不出来'; return; }
+    valEl.textContent = fmt(shown, 0);
+    let parts;
+    if (!filled) {
+      parts = ['只算已标记的物品和统计表的钱，没标记的空格不算'];
+    } else if (autoFill) {
+      parts = ['假设每一格都有物品，填满 ' + r.cells + ' 格，按最便宜的摆法'];
+      if (r.packed === false) parts.push('这组物品不一定能摆进箱体');
+      else if (r.packed === null) parts.push('还没验证能不能摆进箱体');
+    } else {
+      parts = ['没勾选自动填充，格数不超过 ' + r.cells + ' 格'];
+    }
+    if (!r.proven) {
+      parts.push('没算到最优：已找到总价 ' + fmt(r.v, 0) + ' 的摆法，真实最小值在它和这个下界之间');
+    }
+    noteEl.textContent = parts.join('；');
+  };
+  fillCard('markedLowerValue', 'markedLowerNote', solveLowerBound(false), false);
+  fillCard('fullLowerValue', 'fullLowerNote', solveLowerBound(autoFill), true);
+}
+
+function updateStatTotals() {
+  let z = 0, known = 0;
+  const groupCells = { quality: 0, category: 0, shape: 0 };
+  const groupTotals = { quality: 0, category: 0, shape: 0 };
+  statRows.forEach(row => {
+    const c = row.calc || statCalc(row);
+    groupCells[row.group] += c.cells;
+    groupTotals[row.group] += c.total;
+    if (row.group === 'quality' && row.value === 'Z') z += c.n;
+    if (c.total) known++;
+  });
+  // 不同分组的行是同一批物品的不同切法，总额不能相加；
+  // 取总额最大的一组作为计价分组，其余分组只作约束。
+  const moneyGroup = ['quality', 'category', 'shape']
+    .sort((a, b) => groupTotals[b] - groupTotals[a])[0];
+  const hasKnownTotals = groupTotals[moneyGroup] > 0;
+  const total = hasKnownTotals ? groupTotals[moneyGroup] : 0;
+  const count = regions.length + Math.max(0, ...['quality', 'category', 'shape'].map(statMissingCount));
+  const lastMarked = regions.reduce((mx, rg) => Math.max(mx, indexOfPos(rg.rect.r2, rg.rect.c2)), 0);
+  const maxGroupCells = Math.max(0, ...Object.values(groupCells));
+  /* 总占格数按「至少占这么多格」给：统计表推算的格数、已标记到的最后一格、填满口径的 84 取较大，
+     不能再用「已标记矩形的面积合计」，那只是玩家看到的那几件 */
+  const cells = lowerFillCells();
+  const hasInput = regions.length || statRows.length;
+  const cons = statConstraintMap();
+  const knownRows = {};
+  statRows.forEach(row => {
+    const c = row.calc || statCalc(row);
+    if (!c.total || row.group !== moneyGroup) return;
+    const key = row.group + ':' + String(row.value);
+    const slot = knownRows[key] || (knownRows[key] = { count: 0, total: 0 });
+    slot.count += c.n;
+    slot.total += c.total;
+  });
+  let boxLow = 0, covered = 0, boxPending = 0;
+  const rowRegions = new Map();
+  regions.forEach(rg => {
+    const attrs = statRegionAttrs(rg);
+    const [lo, hi] = regionValueRange(rg);
+    if (!hi) return;
+    const keys = ['quality', 'category', 'shape'];
+    if (keys.some(k => attrs[k] && cons[k][attrs[k]])) covered++;
+    // 箱体这一件归入哪一行已知总额，就在那一行里占一个名额；多出的件是表格之外的物品。
+    const hitKey = keys.map(k => attrs[k] && knownRows[k + ':' + attrs[k]] && (k + ':' + attrs[k])).find(Boolean);
+    if (hitKey) {
+      if (!rowRegions.has(hitKey)) rowRegions.set(hitKey, []);
+      rowRegions.get(hitKey).push(lo);
+    } else {
+      boxLow += lo;
+    }
+    if (lo !== hi) boxPending++;
+  });
+  // 已知总额行按件数容纳箱体物品，但两者没有排除关系：
+  // 行内 n 件的最低值合计高于该行总额时，按箱体值抬高；
+  // 超出 n 件的部分按最低价从低到高单独补入，不必假定哪一件一定算在行内。
+  rowRegions.forEach((los, key) => {
+    const row = knownRows[key];
+    const sorted = los.slice().sort((a, b) => a - b);
+    const extra = Math.max(0, sorted.length - row.count);
+    boxLow += sorted.slice(0, extra).reduce((sum, v) => sum + v, 0);
+    const coveredSum = sorted.slice(extra).reduce((sum, v) => sum + v, 0);
+    boxLow += Math.max(0, coveredSum - row.total);
+  });
+  /* 全局下限是不填满仓库的求解结果，两个下限都在 runLowerSolve 里延后计算 */
+  applyAutoFix();
+  scheduleLowerSolve();
+  const box = $('#statSummary');
+  box.innerHTML = '';
+  const gap = Math.max(0, ...['quality', 'category', 'shape'].map(statMissingCount));
+  /* 铺满 N 格至少要多少件：单件最多占 maxItemCells 格 */
+  const minByCells = Math.ceil(cells / maxItemCells());
+  const shownCount = hasInput ? Math.max(count, minByCells) : count;
+  const countNote = '已标记 ' + regions.length + ' + 表格缺口 ' + gap +
+    (hasInput && minByCells > count ? '；铺满 ' + cells + ' 格至少 ' + minByCells + ' 件' : '');
+  const cellsParts = [];
+  if (maxGroupCells > 0) cellsParts.push('统计表推算 ' + maxGroupCells + ' 格');
+  if (lastMarked > 0) cellsParts.push('标记到第 ' + lastMarked + ' 格');
+  if (cells === LOWER_MIN_FILL && cellsParts.length) cellsParts.push('填满口径至少 ' + LOWER_MIN_FILL + ' 格');
+  const cellsNote = hasInput
+    ? '至少 ' + fmt(cells, 0) + ' 格' + (cellsParts.length ? '（' + cellsParts.join('，') + '）' : '（按填满口径）')
+    : '';
+  const cards = [
+    ['总件数', String(shownCount), false, countNote],
+    ['总价值', total ? fmt(total, 2) : '—', true, total ? '统计表里填的钱' : '统计表还没填钱'],
+    ['总占格数', hasInput ? fmt(cells, 0) : '—', false, cellsNote]
+  ];
+  cards.forEach(([k, v, hl, note]) => {
+    const d = document.createElement('div');
+    const kd = document.createElement('div'); kd.className = 'k'; kd.textContent = k;
+    const vd = document.createElement('div'); vd.className = 'v' + (hl ? ' hl' : ''); vd.textContent = v;
+    d.appendChild(kd); d.appendChild(vd);
+    if (note) { const nd = document.createElement('div'); nd.className = 'k'; nd.textContent = note; d.appendChild(nd); }
+    box.appendChild(d);
+  });
+  [['已标记最低总价', 'markedLowerValue', 'markedLowerNote'],
+   ['填满仓库最低总价', 'fullLowerValue', 'fullLowerNote']].forEach(([label, valId, noteId]) => {
+    const d = document.createElement('div');
+    d.className = 'global';
+    const kd = document.createElement('div'); kd.className = 'k'; kd.textContent = label;
+    const vd = document.createElement('div'); vd.className = 'v hl'; vd.id = valId; vd.textContent = '—';
+    const nd = document.createElement('div'); nd.className = 'k'; nd.id = noteId;
+    d.appendChild(kd); d.appendChild(vd); d.appendChild(nd);
+    box.appendChild(d);
+  });
+  const warns = [];
+  if (shownCount > 45) warns.push('总件数 ' + shownCount + ' 超过上限 45');
+  if (z > 4) warns.push('Z 级 ' + z + ' 件超过上限 4');
+  if (cells > 120) warns.push('总占格数 ' + cells + ' 超过箱体 120');
+  if (statRows.length && known < statRows.length) warns.push((statRows.length - known) + ' 行缺少可反推的价值');
+  if (covered) warns.push(covered + ' 件箱体标记已归入表格种类');
+  if (boxPending) warns.push(boxPending + ' 件箱体标记价值未确定');
+  $('#statWarn').textContent = warns.join('；');
+  $('#statNote').textContent = statRows.length ? statRows.length + ' 行种类' :
+    (regions.length ? regions.length + ' 件箱体单独估值' : '0 行种类');
+  paintGrid(); renderEstimate();
+}
+
+
+function statNum() {
+  const n = document.createElement('div'); n.className = 'stat-num blank'; n.textContent = '—';
+  return n;
+}
+
+function statHeadElement() {
+  const head = document.createElement('div'); head.className = 'stat-row stat-head';
+  ['种类', '总件数', '总价值', '平均单价', '总占格数', ''].forEach(t => {
+    const c = document.createElement('div'); c.textContent = t; head.appendChild(c);
+  });
+  return head;
+}
+
+function statRowElement(row) {
+  const card = document.createElement('div'); card.className = 'stat-row';
+
+  /* 种类列：只放名称 */
+  const kindBox = document.createElement('div'); kindBox.className = 'sc-kind';
+  const kind = document.createElement('span'); kind.className = 'stat-kind';
+  kind.textContent = '';
+  if (row.group === 'category') appendCategoryLabel(kind, row.value, 14);
+  else kind.textContent = row.group === 'shape' ? row.value + ' 格' : row.value;
+  kindBox.appendChild(kind);
+  card.appendChild(kindBox);
+
+  /* 总件数：输入框 + 候选下拉，下拉里可以挑选、排除、恢复候选 */
+  const fCount = document.createElement('div'); fCount.className = 'sc-cell sc-count';
+  const ci = document.createElement('input');
+  ci.type = 'number'; ci.step = '1'; ci.min = '1'; ci.max = '25'; ci.placeholder = '自动';
+  ci.value = row.count || '';
+  ci.addEventListener('input', () => {
+    row.count = clampInt(ci.value, 0, ASSIST_MAX); refreshStatRow(row); updateStatTotals();
+  });
+  const caret = document.createElement('button');
+  caret.type = 'button'; caret.className = 'cnt-caret'; caret.textContent = '▾';
+  caret.title = '挑选或排除候选件数';
+  const cb = document.createElement('div'); cb.className = 'cnt-panel'; cb.hidden = true;
+  openPanels.add(cb);
+  ci.addEventListener('focus', () => {
+    if (typeof ci.select === 'function') ci.select();
+    openPanel(cb, fCount);
+  });
+  caret.addEventListener('click', () => {
+    if (cb.hidden) openPanel(cb, fCount); else closeDropdowns();
+  });
+  fCount.appendChild(ci); fCount.appendChild(caret); fCount.appendChild(cb); card.appendChild(fCount);
+
+  const fTotal = document.createElement('div'); fTotal.className = 'sc-cell';
+  const ti = document.createElement('input');
+  ti.type = 'number'; ti.step = 'any'; ti.placeholder = '线索值'; ti.value = row.total || '';
+  ti.addEventListener('focus', () => { if (typeof ti.select === 'function') ti.select(); });
+  ti.addEventListener('input', () => {
+    row.total = Number(ti.value) || 0; refreshStatRow(row); updateStatTotals();
+  });
+  const to = statNum();
+  fTotal.appendChild(ti); fTotal.appendChild(to); card.appendChild(fTotal);
+
+  const fAvg = document.createElement('div'); fAvg.className = 'sc-cell';
+  const ai = document.createElement('input');
+  ai.type = 'number'; ai.step = 'any'; ai.placeholder = '或单价'; ai.value = row.avg || '';
+  ai.addEventListener('focus', () => { if (typeof ai.select === 'function') ai.select(); });
+  ai.addEventListener('input', () => {
+    row.avg = Number(ai.value) || 0; row.total = 0; ti.value = '';
+    refreshStatRow(row); updateStatTotals();
+  });
+  const ao = statNum();
+  fAvg.appendChild(ai); fAvg.appendChild(ao); card.appendChild(fAvg);
+
+  /* 总占格数：单件格数输入 + 反算出来的总格数。占格数分组自己就是单件格数，不用再填。 */
+  const fCells = document.createElement('div'); fCells.className = 'sc-cell sc-cells';
+  if (row.group !== 'shape') {
+    const per = document.createElement('label'); per.className = 'stat-per';
+    per.title = '单件占格数';
+    per.appendChild(document.createTextNode('单件'));
+    const pc = document.createElement('input');
+    pc.type = 'number'; pc.step = '1'; pc.min = '0'; pc.placeholder = '格';
+    pc.value = row.perCells || '';
+    pc.addEventListener('input', () => {
+      row.perCells = clampInt(pc.value, 0, 120); refreshStatRow(row); updateStatTotals();
+    });
+    per.appendChild(pc); fCells.appendChild(per);
+  }
+  const co = statNum();
+  fCells.appendChild(co); card.appendChild(fCells);
+
+  /* 删除：行尾独立一列 */
+  const del = document.createElement('button'); del.className = 'mini-del'; del.textContent = '×';
+  del.title = '删除这一行';
+  del.addEventListener('click', () => {
+    statRows = statRows.filter(r => r.id !== row.id); renderStatRows();
+  });
+  card.appendChild(del);
+
+  row.els = { count: ci, cands: cb, total: to, avg: ao, cells: co, totalInput: ti, avgInput: ai };
+  return card;
+}
+
+function renderStatRows() {
+  const body = $('#statBody');
+  body.innerHTML = '';
+  if (!statRows.length) {
+    const empty = document.createElement('div'); empty.className = 'stat-empty';
+    empty.textContent = '还没有统计行。选择分组与种类后添加。';
+    body.appendChild(empty);
+  } else {
+    ['quality', 'category', 'shape'].forEach(g => {
+      const rows = statRows.filter(r => r.group === g);
+      if (!rows.length) return;
+      const title = document.createElement('div'); title.className = 'stat-group-title';
+      title.textContent = STAT_GROUPS[g].label;
+      body.appendChild(title);
+      body.appendChild(statHeadElement());
+      rows.forEach(row => body.appendChild(statRowElement(row)));
+    });
+  }
+  statRows.forEach(refreshStatRow);
+  updateStatTotals();
+}
+
+function refreshStatValues() {
+  const sel = $('#statValue');
+  const group = $('#statGroup').value;
+  const keep = sel.value;
+  sel.innerHTML = '';
+  STAT_GROUPS[group].values.forEach(v => {
+    const o = document.createElement('option');
+    o.value = v; o.textContent = group === 'shape' ? v + ' 格' : v;
+    sel.appendChild(o);
+  });
+  if (STAT_GROUPS[group].values.includes(keep)) sel.value = keep;
+  else if (STAT_GROUPS[group].values.length) sel.value = STAT_GROUPS[group].values[0];
+  if (sel._dd) sel._dd.paint();
+}
+
+Object.keys(STAT_GROUPS).forEach(g => {
+  const o = document.createElement('option'); o.value = g; o.textContent = STAT_GROUPS[g].label;
+  $('#statGroup').appendChild(o);
+});
+$('#statGroup').addEventListener('change', refreshStatValues);
+$('#statAdd').addEventListener('click', () => {
+  const group = $('#statGroup').value, value = $('#statValue').value;
+  statRows.push({ id: ++statSeq, group, value, avg: 0, total: 0, count: 0,
+    perCells: group === 'shape' ? Number(value) : 0 });
+  renderStatRows();
+});
+$('#statClear').addEventListener('click', () => { statRows = []; renderStatRows(); });
+refreshStatValues();
+enhanceSelect($('#statValue'), $('#statValueDD'), { icons: true, label: '种类' });
+enhanceSelect($('#batchCategoryValue'), $('#batchCategoryDD'), { icons: true, label: '品类' });
+renderStatRows();
+
+buildAssistGrid();
+renderEstimate();
+
+/* ---------- 计算器 ---------- */
+const START_N = 90, END_N = 120, DEBOUNCE_MS = 500;
+const UNIT_MIN = 1, UNIT_MAX = 25;
+/* 两个标签共用同一个输入值：标签只决定搜索范围与方式，切过去数字不变 */
+let calcMode = 'cells';
+let lastCell = 0;
+let calcTimer = null;
+
+/* 图鉴里单件最多占多少格：点了末尾被覆盖格之后，件数下限按它推 */
+function maxItemCells() {
+  const areas = catalog.map(x => shapeArea(x.shape)).filter(v => v > 0);
+  return areas.length ? Math.max(...areas) : 12;
+}
+
+function buildGrid() {
+  const grid = $('#cellGrid');
+  grid.innerHTML = '';
+  const startRow = $('#hideTop').checked ? 7 : 0;
+  /* 隐藏前 7 行时，起始格不能落在被隐藏的范围里，否则网格没有高亮格 */
+  if ($('#hideTop').checked && lastCell && lastCell <= 7 * COLS) lastCell = 0;
+  for (let r = startRow; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const b = document.createElement('button');
+      b.className = 'cell';
+      b.dataset.r = r; b.dataset.c = c;
+      b.addEventListener('click', () => { selectCell(indexOfPos(r, c)); });
+      grid.appendChild(b);
+    }
+  }
+  refreshGridLabels();
+}
+
+function applySelection() {
+  $$('#cellGrid .cell').forEach(b => {
+    const idx = indexOfPos(+b.dataset.r, +b.dataset.c);
+    b.classList.toggle('selected', idx === lastCell);
+    b.classList.toggle('before', idx < lastCell);
+  });
+}
+
+function refreshGridLabels() {
+  $$('#cellGrid .cell').forEach(b => { b.textContent = indexOfPos(+b.dataset.r, +b.dataset.c); });
+  applySelection();
+}
+
+/* 格子下方的说明：两个标签各说各的搜索范围 */
+function refreshCellLabel() {
+  const el = $('#cellLabel');
+  if (!lastCell) {
+    el.textContent = calcMode === 'cells'
+      ? '未选择末尾格子，使用默认起始格数 90。'
+      : '未选择末尾格子，件数从 1 开始搜。';
+    return;
+  }
+  const r = Math.floor((lastCell - 1) / COLS), c = (lastCell - 1) % COLS;
+  const pos = '已选：第 ' + (r + 1) + ' 行 第 ' + (c + 1) + ' 列，序号 ' + lastCell + '。';
+  el.textContent = calcMode === 'cells'
+    ? pos + '格数从 ' + lastCell + ' 搜到 ' + END_N + '。'
+    : pos + '至少覆盖 ' + lastCell + ' 格，件数从 ' +
+      Math.max(UNIT_MIN, Math.ceil(lastCell / maxItemCells())) + ' 搜到 ' + UNIT_MAX + '。';
+}
+
+function selectCell(n) {
+  lastCell = n;
+  applySelection();
+  refreshCellLabel();
+  scheduleCalc();
+}
+
+function scheduleCalc() {
+  clearTimeout(calcTimer);
+  calcTimer = setTimeout(calculate, DEBOUNCE_MS);
+}
+
+function fmt(x, digits = 2) {
+  if (!Number.isFinite(x)) return '—';
+  return x.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+function fmtError(x) {
+  if (!Number.isFinite(x)) return '—';
+  /* 四舍五入显示，避免 0.0099 被截断成 0.00 看起来像零误差 */
+  return fmt(Math.round(x * 100) / 100, 2);
+}
+
+function calcRange() {
+  if (calcMode === 'cells') return { start: lastCell || START_N, end: END_N, unit: '格' };
+  /* 件数模式：点了末尾被覆盖格就按「至少覆盖这么多格」推出件数下限，没点时从 1 开始 */
+  const min = lastCell ? Math.ceil(lastCell / maxItemCells()) : UNIT_MIN;
+  return { start: Math.max(UNIT_MIN, Math.min(min, UNIT_MAX)), end: UNIT_MAX, unit: '件' };
+}
+
+function calculate() {
+  const V = Number($('#calcValue').value);
+  const { start, end, unit } = calcRange();
+  const body = $('#resultBody'), allBody = $('#allBody');
+  body.innerHTML = ''; allBody.innerHTML = '';
+  const invalid = !Number.isFinite(V) || V <= 0 || !Number.isFinite(start) ||
+    !Number.isFinite(end) || start < 1 || end > 120 || start > end;
+  if (invalid) {
+    ['#statRange', '#statPassed', '#statBest', '#statEstimate'].forEach(id => { $(id).textContent = '—'; });
+    const tr = document.createElement('tr');
+    const td = document.createElement('td'); td.colSpan = 5; td.className = 'note';
+    td.textContent = '请输入大于 0 的' + (calcMode === 'cells' ? '平均每格价值' : '平均单价') + '。';
+    tr.appendChild(td); body.appendChild(tr);
+    return;
+  }
+  $('#statRange').textContent = start + ' — ' + end + ' ' + unit;
+  const rows = [];
+  for (let n = start; n <= end; n++) {
+    const c = avgCandidate(n, V);
+    rows.push({ n, product: c.product, rounded: c.rounded, reverseAvg: c.reverse, avgError: c.err, ok: c.ok });
+  }
+  const sorted = rows.slice().sort((a, b) => a.avgError - b.avgError || a.n - b.n);
+  const passed = sorted.filter(r => r.ok);
+
+  passed.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    if (i === 0) tr.className = 'best';
+    [r.n, fmt(r.product), fmt(r.rounded, 0), fmt(r.reverseAvg, 2), fmtError(r.avgError)]
+      .forEach((v, j) => {
+        const td = document.createElement('td'); td.textContent = v;
+        if (j > 0) td.className = 'num';
+        tr.appendChild(td);
+      });
+    body.appendChild(tr);
+  });
+  if (!passed.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td'); td.colSpan = 5; td.className = 'note';
+    td.textContent = '没有候选通过' + (strictRound ? '四舍五入严格相等' : ' 0.01 容差') +
+      '。最小均价误差为 ' + fmtError(sorted[0].avgError) + '（' + unit + '数 ' + sorted[0].n + '）。';
+    tr.appendChild(td); body.appendChild(tr);
+  }
+
+  sorted.forEach(r => {
+    const tr = document.createElement('tr');
+    [r.n, fmt(r.product), fmt(r.reverseAvg, 2), fmtError(r.avgError), r.ok ? '通过' : '排除']
+      .forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    allBody.appendChild(tr);
+  });
+
+  $('#statPassed').textContent = passed.length + ' 个';
+  if (passed.length) {
+    $('#statBest').textContent = passed[0].n + ' ' + unit;
+    $('#statEstimate').textContent = fmt(passed[0].rounded, 0);
+  } else {
+    $('#statBest').textContent = '无';
+    $('#statEstimate').textContent = '—';
+  }
+}
+
+function applyCalcMode() {
+  $$('#calcModeSwitch .mode-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === calcMode);
+  });
+  const cells = calcMode === 'cells';
+  $('#calcValueLabel').textContent = cells ? '平均每格价值 V' : '平均单价 V';
+  $('#statBestLabel').textContent = cells ? '最优格数' : '最优件数';
+  $('#colCount').textContent = cells ? '格数' : '件数';
+  $('#colCountAll').textContent = cells ? '格数' : '件数';
+  refreshCellLabel();
+  calculate();
+}
+
+buildGrid();
+$('#hideTop').addEventListener('change', buildGrid);
+$('#calcValue').addEventListener('input', scheduleCalc);
+$('#calcClear').addEventListener('click', () => {
+  const input = $('#calcValue');
+  input.value = '';
+  if (typeof input.focus === 'function') input.focus();
+  calculate();
+});
+$$('#calcModeSwitch .mode-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    calcMode = b.dataset.mode === 'units' ? 'units' : 'cells';
+    applyCalcMode();
+  });
+});
+applyCalcMode();
+
+/* 「四舍五入严格相等」勾选改动后同步状态并重算 */
+function syncStrictRound(value) {
+  strictRound = !!value;
+  $$('.strict-round').forEach(el => { el.checked = strictRound; });
+  calculate();
+  updateStatTotals();
+}
+$$('.strict-round').forEach(el => {
+  el.addEventListener('change', () => syncStrictRound(el.checked));
+});
+$('#autoFill').addEventListener('change', () => {
+  autoFill = $('#autoFill').checked;
+  updateStatTotals();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+  const el = e.target;
+  if (el && el.tagName === 'INPUT' && el.type === 'number') e.preventDefault();
+});
+</script>
+</body>
+</html>

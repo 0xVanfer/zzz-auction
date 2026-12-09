@@ -1,0 +1,22 @@
+# 原始截图：用户提供的图鉴截图，仅本地留档，不入库
+/sources/
+
+# 中间截图：识别过程中生成的放大图与核对拼图，可由 tools/extract.py 重新生成
+# 识别中间结果：截图导入时写出，人工补齐并并入 catalog.json 后不再入库
+/data/sheet-*.json
+/icons/*@4x.png
+/icons/preview*.png
+
+# Python 运行缓存
+__pycache__/
+*.py[cod]
+
+# 本地工作记录
+/.workbuddy/
+
+# Cloudflare Wrangler 本地缓存与状态
+/.wrangler/
+
+# 系统文件
+.DS_Store
+Thumbs.db

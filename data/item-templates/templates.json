@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tpl-001-gold-vessel",
+    "label": "金色器皿",
+    "category": "收藏纪念",
+    "quality": "S",
+    "value": 1800000,
+    "shape": "3x3",
+    "template": "data/item-templates/tpl-001-gold-vessel.png"
+  },
+  {
+    "id": "tpl-002-purple-wand",
+    "label": "紫色法杖",
+    "category": "珠宝饰品",
+    "quality": "A",
+    "value": 39000,
+    "shape": "1x1",
+    "template": "data/item-templates/tpl-002-purple-wand.png"
+  },
+  {
+    "id": "tpl-003-green-leaf",
+    "label": "绿色叶片",
+    "category": "日用服饰",
+    "quality": "C",
+    "value": 400,
+    "shape": "2x1",
+    "template": "data/item-templates/tpl-003-green-leaf.png"
+  },
+  {
+    "id": "tpl-004-green-boot",
+    "label": "绿色靴子",
+    "category": "日用服饰",
+    "quality": "C",
+    "value": 300,
+    "shape": "2x1",
+    "template": "data/item-templates/tpl-004-green-boot.png"
+  }
+]

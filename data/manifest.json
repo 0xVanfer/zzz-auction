@@ -1,0 +1,1443 @@
+{
+  "qualityColors": {
+    "Z": "红",
+    "S": "黄",
+    "A": "紫",
+    "B": "蓝",
+    "C": "绿"
+  },
+  "sheets": [
+    {
+      "sheet": "001",
+      "imageId": "image_picker_3AF7945C-897E-4444-A4C8-FB5430176B83-99789-00001D4E4E5F1E96",
+      "source": "sources/sheet-001.png",
+      "sha256": "1274ca929d64b5618bc36dc115303338c5bdd8e4de567f65ec7fbd5d9e45be5d",
+      "addedAt": "2026-12-04T12:56:08+08:00",
+      "cards": [
+        "001-01",
+        "001-02",
+        "001-03",
+        "001-04",
+        "001-05",
+        "001-06"
+      ],
+      "icons": [
+        "icons/yinxiang-Z-3x2-4000000-001.png",
+        "icons/yinxiang-Z-2x3-4000000-001.png",
+        "icons/yinxiang-Z-2x2-4000000-001.png",
+        "icons/yinxiang-Z-2x2-4000000-002.png",
+        "icons/yinxiang-Z-4x3-1800000-001.png",
+        "icons/yinxiang-Z-3x4-1800000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "002",
+      "imageId": "image_picker_097E0988-5105-4AA8-925F-730AEB3BCAD4-99859-00001D6408B8331F",
+      "source": "sources/sheet-002.png",
+      "sha256": "91e1b7c3bf18fb90c506ed9b080151ebef5c552d63dd7157a6735516d9b47cc2",
+      "addedAt": "2026-12-04T12:56:08+08:00",
+      "cards": [
+        "002-01",
+        "002-02",
+        "002-03",
+        "002-04",
+        "002-05",
+        "002-06"
+      ],
+      "icons": [
+        "icons/shoucang-S-3x3-1800000-001.png",
+        "icons/yinxiang-S-2x2-1750000-001.png",
+        "icons/shoucang-S-3x4-1600000-001.png",
+        "icons/shoucang-Z-3x2-1550000-001.png",
+        "icons/shoucang-Z-2x2-1550000-001.png",
+        "icons/shoucang-Z-1x2-1550000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "003",
+      "imageId": "image_picker_16C047F5-CA4F-40F6-8B60-87A7D3709291-99859-00001D640784315B",
+      "source": "sources/sheet-003.png",
+      "sha256": "9847a2a8386f7f4690200d0dfec9e804747ad46ac15fda77aeb878e040a08b86",
+      "addedAt": "2026-12-04T12:56:08+08:00",
+      "cards": [
+        "003-01",
+        "003-02",
+        "003-03",
+        "003-04",
+        "003-05",
+        "003-06"
+      ],
+      "icons": [
+        "icons/yinxiang-Z-4x3-1500000-001.png",
+        "icons/yinxiang-Z-2x3-1500000-001.png",
+        "icons/yinxiang-Z-2x2-1500000-001.png",
+        "icons/yinxiang-Z-2x2-1500000-002.png",
+        "icons/yinxiang-Z-2x1-1500000-001.png",
+        "icons/yinxiang-Z-1x2-1500000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "004",
+      "imageId": "image_picker_D047B1BA-5B3D-450B-A75B-FBACF777F75D-99859-00001D6408516009",
+      "source": "sources/sheet-004.png",
+      "sha256": "fb6865ad192f29856b11c3ce5a8e2c3508f02a83060760c6f50f753921176350",
+      "addedAt": "2026-12-04T12:56:08+08:00",
+      "cards": [
+        "004-01",
+        "004-02",
+        "004-03",
+        "004-04",
+        "004-05",
+        "004-06"
+      ],
+      "icons": [
+        "icons/zhubao-Z-1x2-1500000-001.png",
+        "icons/zhubao-Z-1x1-1500000-001.png",
+        "icons/shoucang-S-1x1-1500000-001.png",
+        "icons/yinxiang-Z-3x4-1400000-001.png",
+        "icons/yinxiang-Z-3x2-1400000-001.png",
+        "icons/shoucang-S-2x3-1400000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "005",
+      "imageId": "image_picker_90EB667A-A39B-4BAF-9246-85953CD8142F-99859-00001D6407EAC759",
+      "source": "sources/sheet-005.png",
+      "sha256": "813de45dfa700d7568fae180da634bf3fc3c5bcd7fd92464b646466a15dd60af",
+      "addedAt": "2026-12-04T12:56:08+08:00",
+      "cards": [
+        "005-01",
+        "005-02",
+        "005-03",
+        "005-04",
+        "005-05",
+        "005-06"
+      ],
+      "icons": [
+        "icons/shoucang-Z-3x2-1300000-001.png",
+        "icons/shoucang-Z-2x3-1300000-001.png",
+        "icons/shoucang-Z-2x2-1300000-001.png",
+        "icons/shoucang-Z-1x2-1300000-001.png",
+        "icons/yinxiang-S-2x3-1300000-001.png",
+        "icons/yinxiang-S-2x2-1300000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "006",
+      "imageId": "image_picker_5F710AF3-F62E-4FAB-9540-6DCB128781C9-99859-00001D6872DEDFCC.png",
+      "source": "sources/sheet-006.png",
+      "sha256": "ce168a5361b86d1d8311feef3d8eaa7cb7c5dbfce83eba170dba6921c86bb292",
+      "addedAt": "2026-12-04T12:57:42+08:00",
+      "cards": [
+        "006-01",
+        "006-02",
+        "006-03",
+        "006-04",
+        "006-05",
+        "006-06"
+      ],
+      "icons": [
+        "icons/zhanshu-Z-2x3-1250000-001.png",
+        "icons/zhanshu-Z-2x1-1250000-001.png",
+        "icons/zhanshu-Z-2x1-1200000-001.png",
+        "icons/zhanshu-Z-2x1-1200000-002.png",
+        "icons/zhubao-Z-1x2-1200000-001.png",
+        "icons/shoucang-S-3x4-1200000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "007",
+      "imageId": "image_picker_3D0E0B9C-5A83-4088-AB39-EB19783E35FF-99859-00001D6871F1019F.png",
+      "source": "sources/sheet-007.png",
+      "sha256": "b4f42b16dffc212e09183f729f3b70e9ce92dced01c0f4999cd61f81b37e8408",
+      "addedAt": "2026-12-04T12:57:42+08:00",
+      "cards": [
+        "007-01",
+        "007-02",
+        "007-03",
+        "007-04",
+        "007-05",
+        "007-06"
+      ],
+      "icons": [
+        "icons/yinxiang-Z-3x2-1200000-001.png",
+        "icons/zhanshu-S-2x3-1150000-001.png",
+        "icons/riyong-Z-2x1-1150000-001.png",
+        "icons/yinxiang-Z-2x1-1150000-001.png",
+        "icons/yinxiang-Z-1x2-1150000-001.png",
+        "icons/riyong-Z-1x1-1150000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "008",
+      "imageId": "image_picker_0D135CD9-412F-4D17-BC2C-D0A2676D53B5-99859-00001D68726A499C.png",
+      "source": "sources/sheet-008.png",
+      "sha256": "f5c5c726dce93081f4a33f5515ad6861bdcb76aeb33c658805a87a014f511666",
+      "addedAt": "2026-12-04T12:57:43+08:00",
+      "cards": [
+        "008-01",
+        "008-02",
+        "008-03",
+        "008-04",
+        "008-05",
+        "008-06"
+      ],
+      "icons": [
+        "icons/zhanshu-Z-2x3-1100000-001.png",
+        "icons/zhubao-Z-1x2-1100000-001.png",
+        "icons/zhanshu-Z-1x2-1100000-001.png",
+        "icons/zhubao-Z-1x1-1100000-001.png",
+        "icons/shoucang-S-2x2-1100000-001.png",
+        "icons/shoucang-S-2x1-1090000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "009",
+      "imageId": "image_picker_54FE3C3C-BC52-4DB1-B1E7-15B0B28107BF-99859-00001D68D5A7964D.png",
+      "source": "sources/sheet-009.png",
+      "sha256": "84238cfc41d35fef508aec6f9c5ab40190ad094d8935badc2523b853483c9b53",
+      "addedAt": "2026-12-04T13:00:36+08:00",
+      "cards": [
+        "009-01",
+        "009-02",
+        "009-03",
+        "009-04",
+        "009-05",
+        "009-06"
+      ],
+      "icons": [
+        "icons/zhanshu-Z-3x2-1050000-001.png",
+        "icons/shoucang-Z-2x3-1050000-001.png",
+        "icons/shoucang-Z-2x2-1050000-001.png",
+        "icons/shoucang-Z-1x2-1050000-001.png",
+        "icons/zhanshu-Z-2x3-1000000-001.png",
+        "icons/shoucang-S-4x3-1050000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "010",
+      "imageId": "image_picker_17AC0BB9-8CE6-405B-99BF-1E5B4C7001DE-99859-00001D68D68B0B83.png",
+      "source": "sources/sheet-010.png",
+      "sha256": "2ad710e39268da2356ce7b411e422215dca04e1fae1e24e85dc1f3dbaa278b0d",
+      "addedAt": "2026-12-04T13:00:37+08:00",
+      "cards": [
+        "010-01",
+        "010-02",
+        "010-03",
+        "010-04",
+        "010-05",
+        "010-06"
+      ],
+      "icons": [
+        "icons/shoucang-S-3x4-980000-001.png",
+        "icons/shoucang-S-3x3-980000-001.png",
+        "icons/shoucang-S-3x2-980000-001.png",
+        "icons/shoucang-S-2x3-980000-001.png",
+        "icons/shoucang-S-2x2-980000-001.png",
+        "icons/shoucang-S-2x2-980000-002.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "011",
+      "imageId": "image_picker_C79AEC7D-247E-4C70-AEEC-32121A6EC5E4-99859-00001D68D617F531.png",
+      "source": "sources/sheet-011.png",
+      "sha256": "bca94b5baad20e7dd9da85665136babb8dac8c5cc61efa09a3c90f1354b09967",
+      "addedAt": "2026-12-04T13:00:37+08:00",
+      "cards": [
+        "011-01",
+        "011-02",
+        "011-03",
+        "011-04",
+        "011-05",
+        "011-06"
+      ],
+      "icons": [
+        "icons/shoucang-S-2x2-980000-003.png",
+        "icons/shoucang-S-2x2-980000-004.png",
+        "icons/shoucang-S-1x2-980000-001.png",
+        "icons/shoucang-S-1x1-980000-001.png",
+        "icons/zhanshu-Z-3x2-950000-001.png",
+        "icons/shoucang-S-3x3-900000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "012",
+      "imageId": "image_picker_79D4F901-C7E8-4F75-8DB0-3C36FB2F8E5D-99859-00001D6A3B4B4B3E.png",
+      "source": "sources/sheet-012.png",
+      "sha256": "5f79815dc10a32f9dfaca14bd1af5a2ff19f698ef7475d929272f0adc473cec8",
+      "addedAt": "2026-12-04T13:04:33+08:00",
+      "cards": [
+        "012-01",
+        "012-02",
+        "012-03",
+        "012-04",
+        "012-05",
+        "012-06"
+      ],
+      "icons": [
+        "icons/riyong-Z-2x1-850000-001.png",
+        "icons/riyong-Z-1x1-850000-001.png",
+        "icons/shoucang-S-2x2-850000-001.png",
+        "icons/shoucang-S-2x2-750000-001.png",
+        "icons/shoucang-S-1x1-720000-001.png",
+        "icons/shoucang-S-2x1-680000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "013",
+      "imageId": "image_picker_944A6640-50BC-4048-ACE2-99F475975944-99859-00001D6A3C3363EC.png",
+      "source": "sources/sheet-013.png",
+      "sha256": "98efa496fe4db411857b3ecaff19b804201f62e2e5717357e5df901ff7c83e51",
+      "addedAt": "2026-12-04T13:04:33+08:00",
+      "cards": [
+        "013-01",
+        "013-02",
+        "013-03",
+        "013-04",
+        "013-05",
+        "013-06"
+      ],
+      "icons": [
+        "icons/shoucang-S-3x2-620000-001.png",
+        "icons/shoucang-A-2x2-600000-001.png",
+        "icons/zhanshu-S-2x2-580000-001.png",
+        "icons/riyong-S-3x3-550000-001.png",
+        "icons/zhanshu-S-1x2-550000-001.png",
+        "icons/zhanshu-S-2x2-520000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "014",
+      "imageId": "image_picker_B32EF04E-EF15-4CFC-89B5-D5EA02E593C3-99859-00001D6A3BC1FDD6.png",
+      "source": "sources/sheet-014.png",
+      "sha256": "38d9dbcb0c207010fc9dfed15260d1664f5f6ab5e5ffd019d63caf8a16daf7cf",
+      "addedAt": "2026-12-04T13:04:34+08:00",
+      "cards": [
+        "014-01",
+        "014-02",
+        "014-03",
+        "014-04",
+        "014-05",
+        "014-06"
+      ],
+      "icons": [
+        "icons/gongye-S-2x1-500000-001.png",
+        "icons/yinxiang-S-1x1-500000-001.png",
+        "icons/shoucang-S-4x3-480000-001.png",
+        "icons/gongye-A-2x1-480000-001.png",
+        "icons/shoucang-A-2x2-470000-001.png",
+        "icons/yinxiang-S-1x2-460000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "015",
+      "imageId": "image_picker_BB7F6775-55C0-41DD-8A06-6CE095990EF7-99859-00001D6B1AFEA999.png",
+      "source": "sources/sheet-015.png",
+      "sha256": "a429f0b1ffd23fccb7108b34fe75d3e56a18aff49fce12bf4d4d7d4b90eff4de",
+      "addedAt": "2026-12-04T13:07:21+08:00",
+      "cards": [
+        "015-01",
+        "015-02",
+        "015-03",
+        "015-04",
+        "015-05",
+        "015-06"
+      ],
+      "icons": [
+        "icons/yinxiang-S-1x1-460000-001.png",
+        "icons/shoucang-S-2x1-450000-001.png",
+        "icons/shoucang-A-2x2-450000-001.png",
+        "icons/shoucang-S-3x3-420000-001.png",
+        "icons/gongye-A-1x2-420000-001.png",
+        "icons/shoucang-A-1x2-410000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "016",
+      "imageId": "image_picker_DE916F00-EE2B-4A40-BD6A-038722C6EA8F-99859-00001D6B1A5856E9.png",
+      "source": "sources/sheet-016.png",
+      "sha256": "16fe334f046d3293cc7c944770e8f164eac8077be3fdd29dc52765a4a3e9e83f",
+      "addedAt": "2026-12-04T13:07:22+08:00",
+      "cards": [
+        "016-01",
+        "016-02",
+        "016-03",
+        "016-04",
+        "016-05",
+        "016-06"
+      ],
+      "icons": [
+        "icons/yinxiang-S-2x1-400000-001.png",
+        "icons/shoucang-S-1x1-400000-001.png",
+        "icons/yinxiang-S-1x1-400000-001.png",
+        "icons/zhanshu-S-2x1-386000-001.png",
+        "icons/gongye-A-2x1-380000-001.png",
+        "icons/shoucang-S-1x2-360000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "017",
+      "imageId": "image_picker_9B7D3BC0-260D-46D6-91C8-9C175B177778-99859-00001D6B1BDA4F20.png",
+      "source": "sources/sheet-017.png",
+      "sha256": "5a60fd2f2b81334074eb667b6072ede33c18e4bc8e9053f977271ca69067ea31",
+      "addedAt": "2026-12-04T13:07:22+08:00",
+      "cards": [
+        "017-01",
+        "017-02",
+        "017-03",
+        "017-04",
+        "017-05",
+        "017-06"
+      ],
+      "icons": [
+        "icons/yinxiang-S-2x1-340000-001.png",
+        "icons/yinxiang-S-1x1-340000-001.png",
+        "icons/shoucang-A-1x2-340000-001.png",
+        "icons/gongye-A-1x2-340000-001.png",
+        "icons/gongye-A-1x1-320000-001.png",
+        "icons/shoucang-S-1x2-300000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "018",
+      "imageId": "image_picker_99A5913E-AD44-46F0-908F-BBB2CC6A8BB6-99859-00001D6BCFA3B070.png",
+      "source": "sources/sheet-018.png",
+      "sha256": "b1a1cbf90d4b18f8a21ae9474fa970f6a4c5ac005d0a48e9d5ee8e22965be87f",
+      "addedAt": "2026-12-04T13:09:31+08:00",
+      "cards": [
+        "018-01",
+        "018-02",
+        "018-03",
+        "018-04",
+        "018-05",
+        "018-06"
+      ],
+      "icons": [
+        "icons/zhanshu-A-2x3-300000-001.png",
+        "icons/gongye-A-2x2-300000-001.png",
+        "icons/zhanshu-A-2x2-300000-001.png",
+        "icons/zhanshu-A-1x2-300000-001.png",
+        "icons/yinxiang-S-1x2-280000-001.png",
+        "icons/yinxiang-S-1x1-280000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "019",
+      "imageId": "image_picker_DCB68B7F-CE78-4D34-8F40-3FA57B1CE762-99859-00001D6BD089AF82.png",
+      "source": "sources/sheet-019.png",
+      "sha256": "d1c6e5fa12afedcc9f00a8c46e587e4ee46438414ac3bef422c1cf5b1ac8c460",
+      "addedAt": "2026-12-04T13:09:31+08:00",
+      "cards": [
+        "019-01",
+        "019-02",
+        "019-03",
+        "019-04",
+        "019-05",
+        "019-06"
+      ],
+      "icons": [
+        "icons/gongye-S-2x1-274000-001.png",
+        "icons/gongye-A-2x2-260000-001.png",
+        "icons/shoucang-S-1x2-240000-001.png",
+        "icons/gongye-A-2x1-240000-001.png",
+        "icons/zhanshu-A-2x1-230000-001.png",
+        "icons/shoucang-S-2x2-220000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "020",
+      "imageId": "image_picker_16A97E4E-6005-4CE2-8C73-803994E1A6DD-99859-00001D6BD0182A0E.png",
+      "source": "sources/sheet-020.png",
+      "sha256": "e776d5e314d910b45bd6e9bdcc0d950d7c03a30791dd6e38c60a359a641a3195",
+      "addedAt": "2026-12-04T13:09:32+08:00",
+      "cards": [
+        "020-01",
+        "020-02",
+        "020-03",
+        "020-04",
+        "020-05",
+        "020-06"
+      ],
+      "icons": [
+        "icons/gongye-A-1x2-220000-001.png",
+        "icons/zhanshu-Z-2x1-200000-001.png",
+        "icons/zhanshu-Z-1x2-200000-001.png",
+        "icons/zhanshu-S-2x2-200000-001.png",
+        "icons/zhanshu-S-1x2-200000-001.png",
+        "icons/zhanshu-S-2x1-195000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "021",
+      "imageId": "image_picker_74997412-2A96-4E2F-9F99-36AFA04B70C0-99859-00001D6CCBCBC72C.png",
+      "source": "sources/sheet-021.png",
+      "sha256": "27c8506296476c79f5ad6c119694ade485d95008dc9026cd806461fa51b1fa67",
+      "addedAt": "2026-12-04T13:14:39+08:00",
+      "cards": [
+        "021-01",
+        "021-02",
+        "021-03",
+        "021-04",
+        "021-05",
+        "021-06"
+      ],
+      "icons": [
+        "icons/zhanshu-S-1x2-195000-001.png",
+        "icons/zhanshu-S-1x2-190000-001.png",
+        "icons/zhanshu-S-2x1-185000-001.png",
+        "icons/zhanshu-S-1x1-185000-001.png",
+        "icons/gongye-S-2x1-182000-001.png",
+        "icons/zhubao-S-2x2-180000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "022",
+      "imageId": "image_picker_B1EE2848-47A4-4424-8A06-8C33AC59A406-99859-00001D6CCB5758BF.png",
+      "source": "sources/sheet-022.png",
+      "sha256": "7fdbc473bad08442360ec82bd906659fbb165dc5dc79ea2cd6792ec0a7c85535",
+      "addedAt": "2026-12-04T13:15:21+08:00",
+      "cards": [
+        "022-01",
+        "022-02",
+        "022-03",
+        "022-04",
+        "022-05",
+        "022-06"
+      ],
+      "icons": [
+        "icons/zhanshu-S-2x2-180000-001.png",
+        "icons/shoucang-S-1x2-180000-001.png",
+        "icons/zhubao-S-1x2-180000-001.png",
+        "icons/zhubao-S-1x1-180000-001.png",
+        "icons/gongye-A-2x2-180000-001.png",
+        "icons/gongye-A-1x2-180000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "023",
+      "imageId": "image_picker_12C43BA5-8A85-4BB9-83B0-126E1C7DC12D-99859-00001D6CCC3D5574.png",
+      "source": "sources/sheet-023.png",
+      "sha256": "f458c6223bf0a7b7a0dc2706cb74c8beebdd7a06ad5a89a678d973a4aea16aa4",
+      "addedAt": "2026-12-04T13:15:21+08:00",
+      "cards": [
+        "023-01",
+        "023-02",
+        "023-03",
+        "023-04",
+        "023-05",
+        "023-06"
+      ],
+      "icons": [
+        "icons/zhanshu-S-2x1-175000-001.png",
+        "icons/zhanshu-S-1x1-175000-001.png",
+        "icons/gongye-A-2x3-172000-001.png",
+        "icons/zhanshu-S-3x2-170000-001.png",
+        "icons/zhanshu-S-1x2-170000-001.png",
+        "icons/zhanshu-S-2x2-165000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "024",
+      "imageId": "image_picker_3D9A0035-C509-4E9A-9624-7E4DBE2ED252-99859-00001D6EA53F564C.png",
+      "source": "sources/sheet-024.png",
+      "sha256": "8cfcfd7ad176224345fb73f13f626e269a4a4ce3333c86d59ebb240119ca0c7b",
+      "addedAt": "2026-12-04T13:18:13+08:00",
+      "cards": [
+        "024-01",
+        "024-02",
+        "024-03",
+        "024-04",
+        "024-05",
+        "024-06"
+      ],
+      "icons": [
+        "icons/zhanshu-S-2x1-165000-001.png",
+        "icons/zhubao-S-2x1-160000-001.png",
+        "icons/zhubao-S-1x2-160000-001.png",
+        "icons/zhubao-S-1x1-160000-001.png",
+        "icons/zhanshu-S-1x1-160000-001.png",
+        "icons/gongye-A-2x2-158000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "025",
+      "imageId": "image_picker_0A24891B-935A-48A4-B6B4-0D3A4DA638AB-99859-00001D6EA49D8410.png",
+      "source": "sources/sheet-025.png",
+      "sha256": "d1c2e6d5c6b25a1620541a183af17f798c740707380932b72d6c471a6b662a53",
+      "addedAt": "2026-12-04T13:18:14+08:00",
+      "cards": [
+        "025-01",
+        "025-02",
+        "025-03",
+        "025-04",
+        "025-05",
+        "025-06"
+      ],
+      "icons": [
+        "icons/zhanshu-A-2x3-156000-001.png",
+        "icons/zhanshu-A-2x3-156000-002.png",
+        "icons/zhanshu-A-2x2-156000-001.png",
+        "icons/zhanshu-A-2x2-156000-002.png",
+        "icons/zhanshu-A-2x1-156000-001.png",
+        "icons/zhanshu-A-1x2-156000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "026",
+      "imageId": "image_picker_9C20065A-80D9-4D18-91D6-5599DDDAAAE9-99859-00001D6EA604B216.png",
+      "source": "sources/sheet-026.png",
+      "sha256": "5c94720eeedc56e262fe4978b20bd05e6a54c91ae95fe49f5d9dbad2116f269c",
+      "addedAt": "2026-12-04T13:18:15+08:00",
+      "cards": [
+        "026-01",
+        "026-02",
+        "026-03",
+        "026-04",
+        "026-05",
+        "026-06"
+      ],
+      "icons": [
+        "icons/zhanshu-A-1x1-156000-001.png",
+        "icons/zhanshu-S-3x2-155000-001.png",
+        "icons/zhanshu-S-2x2-155000-001.png",
+        "icons/zhanshu-S-1x1-150000-001.png",
+        "icons/shoucang-S-2x2-145000-001.png",
+        "icons/zhanshu-S-2x1-145000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "027",
+      "imageId": "image_picker_86A80696-6B72-424D-A02A-A3A0DB7310DD-99859-00001D6FC230603D.png",
+      "source": "sources/sheet-027.png",
+      "sha256": "0174d3bcfa82978d6d54e8259e4bc66017ffb6c81fdce4433bc8b4548874b862",
+      "addedAt": "2026-12-04T13:20:03+08:00",
+      "cards": [
+        "027-01",
+        "027-02",
+        "027-03",
+        "027-04",
+        "027-05",
+        "027-06"
+      ],
+      "icons": [
+        "icons/shoucang-S-1x2-145000-001.png",
+        "icons/zhanshu-S-3x2-140000-001.png",
+        "icons/gongye-A-2x1-140000-001.png",
+        "icons/gongye-A-3x2-138000-001.png",
+        "icons/zhubao-S-2x2-135000-001.png",
+        "icons/zhubao-S-2x1-135000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "028",
+      "imageId": "image_picker_13316182-29EA-4335-AE8D-D0CEC70FA545-99859-00001D6FC32B74AE.png",
+      "source": "sources/sheet-028.png",
+      "sha256": "5578a7a1af4da0b581665e1caf1314a2348fc0746200e5d7913b05966c670d7d",
+      "addedAt": "2026-12-04T13:20:04+08:00",
+      "cards": [
+        "028-01",
+        "028-02",
+        "028-03",
+        "028-04",
+        "028-05",
+        "028-06"
+      ],
+      "icons": [
+        "icons/zhubao-S-1x2-135000-001.png",
+        "icons/zhubao-S-1x1-135000-001.png",
+        "icons/riyong-S-2x2-125000-001.png",
+        "icons/gongye-A-1x2-130000-001.png",
+        "icons/riyong-S-2x2-125000-002.png",
+        "icons/riyong-S-3x3-120000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "029",
+      "imageId": "image_picker_2F7C0328-0CB7-4DA3-9D49-B56DA1C4E551-99859-00001D6FC2A8F1DC.png",
+      "source": "sources/sheet-029.png",
+      "sha256": "c51e01186654acbf433e0cffe683e3d980e2171c66696e34f627e92c21b4a778",
+      "addedAt": "2026-12-04T13:20:04+08:00",
+      "cards": [
+        "029-01",
+        "029-02",
+        "029-03",
+        "029-04",
+        "029-05",
+        "029-06"
+      ],
+      "icons": [
+        "icons/riyong-S-2x1-120000-001.png",
+        "icons/riyong-S-1x1-120000-001.png",
+        "icons/shoucang-S-1x1-120000-001.png",
+        "icons/gongye-A-1x2-120000-001.png",
+        "icons/gongye-A-2x1-115000-001.png",
+        "icons/zhubao-S-2x2-110000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "030",
+      "imageId": "image_picker_66ED32F5-A02D-4403-8E66-4FE9225BDFFD-99859-00001D705D080E3C.png",
+      "source": "sources/sheet-030.png",
+      "sha256": "83c2ceac5088fbef4bfd543ba3085c59196a08b3728242826c52660d48dd28fe",
+      "addedAt": "2026-12-04T13:21:38+08:00",
+      "cards": [
+        "030-01",
+        "030-02",
+        "030-03",
+        "030-04",
+        "030-05",
+        "030-06"
+      ],
+      "icons": [
+        "icons/zhubao-S-2x1-110000-001.png",
+        "icons/zhubao-S-1x1-110000-001.png",
+        "icons/gongye-A-2x2-110000-001.png",
+        "icons/riyong-S-2x1-105000-001.png",
+        "icons/riyong-S-1x2-105000-001.png",
+        "icons/riyong-S-1x1-105000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "031",
+      "imageId": "image_picker_0B6B18BA-D444-4D64-94DA-4B9B8C7580CC-99859-00001D705DAB4035.png",
+      "source": "sources/sheet-031.png",
+      "sha256": "918fef2436aa08e4e72216b78d2731017880bbb21d148610d81d5076d1faaf58",
+      "addedAt": "2026-12-04T13:21:39+08:00",
+      "cards": [
+        "031-01",
+        "031-02",
+        "031-03",
+        "031-04",
+        "031-05",
+        "031-06"
+      ],
+      "icons": [
+        "icons/gongye-A-1x1-100000-001.png",
+        "icons/gongye-A-2x2-98000-001.png",
+        "icons/shoucang-S-2x1-95000-001.png",
+        "icons/shoucang-S-2x1-95000-002.png",
+        "icons/yinxiang-S-2x1-95000-001.png",
+        "icons/gongye-S-2x3-94000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "032",
+      "imageId": "image_picker_CC7EA43C-1C8B-48E9-A1B8-7E65FDF3500D-99859-00001D705E778B19.png",
+      "source": "sources/sheet-032.png",
+      "sha256": "f06d2e098adcb8b81c6f56b83613c01df7d7177f7953a4a559c06c89192bd8c0",
+      "addedAt": "2026-12-04T13:21:39+08:00",
+      "cards": [
+        "032-01",
+        "032-02",
+        "032-03",
+        "032-04",
+        "032-05",
+        "032-06"
+      ],
+      "icons": [
+        "icons/shoucang-S-1x2-90000-001.png",
+        "icons/riyong-S-2x1-85000-001.png",
+        "icons/riyong-S-1x2-85000-001.png",
+        "icons/riyong-S-1x1-85000-001.png",
+        "icons/gongye-A-3x2-85000-001.png",
+        "icons/gongye-A-2x1-82000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "033",
+      "imageId": "image_picker_086E43BE-08FE-4E42-A5F8-0185EDA2CFAC-99859-00001D70DA5DCBB5.png",
+      "source": "sources/sheet-033.png",
+      "sha256": "5b9263b0bc1ab0846f515829b3d75a7e1d820c9537ff6d583d2ad9ceb165dd93",
+      "addedAt": "2026-12-04T13:23:36+08:00",
+      "cards": [
+        "033-01",
+        "033-02",
+        "033-03",
+        "033-04",
+        "033-05",
+        "033-06"
+      ],
+      "icons": [
+        "icons/shoucang-S-2x1-80000-001.png",
+        "icons/gongye-S-2x1-80000-001.png",
+        "icons/gongye-A-2x1-80000-001.png",
+        "icons/gongye-A-1x1-75000-001.png",
+        "icons/riyong-S-2x2-70000-001.png",
+        "icons/riyong-S-1x2-70000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "034",
+      "imageId": "image_picker_862942D5-9400-4178-8C80-51759BD99809-99859-00001D70DC4D37B2.png",
+      "source": "sources/sheet-034.png",
+      "sha256": "3b9b70e2000a474366f46c3c0f886205283e05657e8c7111ccf547adf8959b03",
+      "addedAt": "2026-12-04T13:23:37+08:00",
+      "cards": [
+        "034-01",
+        "034-02",
+        "034-03",
+        "034-04",
+        "034-05",
+        "034-06"
+      ],
+      "icons": [
+        "icons/riyong-S-1x1-70000-001.png",
+        "icons/gongye-A-1x2-70000-001.png",
+        "icons/shoucang-S-1x1-60000-001.png",
+        "icons/gongye-A-1x2-65000-001.png",
+        "icons/gongye-A-2x2-60000-001.png",
+        "icons/gongye-A-1x1-59000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "035",
+      "imageId": "image_picker_2037C5F9-22E8-4D2C-82D8-F9DFEEA49692-99859-00001D70DE08E45C.png",
+      "source": "sources/sheet-035.png",
+      "sha256": "05b61f1cadb1c0e1b9d5b9a780f17e0589802ac571dee4f48d80e0483156e38f",
+      "addedAt": "2026-12-04T13:23:37+08:00",
+      "cards": [
+        "035-01",
+        "035-02",
+        "035-03",
+        "035-04",
+        "035-05",
+        "035-06"
+      ],
+      "icons": [
+        "icons/zhanshu-S-1x1-55000-001.png",
+        "icons/gongye-A-2x3-55000-001.png",
+        "icons/zhanshu-B-3x2-55000-001.png",
+        "icons/zhanshu-B-2x2-55000-001.png",
+        "icons/gongye-A-2x2-52000-001.png",
+        "icons/zhanshu-B-1x2-55000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "036",
+      "imageId": "image_picker_0A6DBFD5-0930-4D5A-A136-FB7D3F407432-99859-00001D719C23B8C4.png",
+      "source": "sources/sheet-036.png",
+      "sha256": "b2a491a3c32889b83a72fc89c10503114ac6fac071565b942833fe7ac2f69c73",
+      "addedAt": "2026-12-04T13:25:26+08:00",
+      "cards": [
+        "036-01",
+        "036-02",
+        "036-03",
+        "036-04",
+        "036-05",
+        "036-06"
+      ],
+      "icons": [
+        "icons/gongye-S-2x3-50000-001.png",
+        "icons/zhanshu-S-2x1-50000-001.png",
+        "icons/zhanshu-S-2x1-50000-002.png",
+        "icons/zhanshu-S-2x1-50000-003.png",
+        "icons/zhanshu-S-1x2-50000-001.png",
+        "icons/zhanshu-S-1x2-50000-002.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "037",
+      "imageId": "image_picker_AB81BAA8-FFDD-4779-B557-7B559F284F60-99859-00001D719B929A2E.png",
+      "source": "sources/sheet-037.png",
+      "sha256": "6d0fd9eda556c1d4dc1d8af5722a4718d185b3eec1b1c9cb0f20333fe96ee8f6",
+      "addedAt": "2026-12-04T13:25:27+08:00",
+      "cards": [
+        "037-01",
+        "037-02",
+        "037-03",
+        "037-04",
+        "037-05",
+        "037-06"
+      ],
+      "icons": [
+        "icons/zhanshu-S-1x2-50000-003.png",
+        "icons/gongye-A-3x3-48000-001.png",
+        "icons/zhanshu-S-1x1-45000-001.png",
+        "icons/gongye-A-1x1-45000-001.png",
+        "icons/zhubao-A-2x2-44500-001.png",
+        "icons/zhubao-A-1x1-44500-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "038",
+      "imageId": "image_picker_CDDD9831-D827-48F3-8814-226BF4B819D0-99859-00001D719CDB3E5C.png",
+      "source": "sources/sheet-038.png",
+      "sha256": "e63ff1628e4e66e66609bd46f42b07c97338a4913fb32b2a0e4affa9fa8b1fec",
+      "addedAt": "2026-12-04T13:25:27+08:00",
+      "cards": [
+        "038-01",
+        "038-02",
+        "038-03",
+        "038-04",
+        "038-05",
+        "038-06"
+      ],
+      "icons": [
+        "icons/gongye-A-1x2-40000-001.png",
+        "icons/zhubao-A-2x1-39000-001.png",
+        "icons/zhubao-A-1x2-39000-001.png",
+        "icons/zhubao-A-1x1-39000-001.png",
+        "icons/shoucang-A-1x2-36000-001.png",
+        "icons/gongye-A-1x1-36000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "039",
+      "imageId": "image_picker_EDEEB678-B613-44DE-ACDE-D4748C9CDD0C-99859-00001D7250C889F0.png",
+      "source": "sources/sheet-039.png",
+      "sha256": "b83988d4a6155af8675e6525ebfb98e1f6d96d327ee7a56d38bb8617577e6605",
+      "addedAt": "2026-12-04T13:28:46+08:00",
+      "cards": [
+        "039-01",
+        "039-02",
+        "039-03",
+        "039-04",
+        "039-05",
+        "039-06"
+      ],
+      "icons": [
+        "icons/yinxiang-A-2x1-34000-001.png",
+        "icons/riyong-A-3x2-33500-001.png",
+        "icons/riyong-A-2x1-33500-001.png",
+        "icons/riyong-A-1x1-33500-001.png",
+        "icons/zhubao-A-2x1-33000-001.png",
+        "icons/zhubao-A-1x2-33000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "040",
+      "imageId": "image_picker_748D588A-FEC6-4555-A3FC-2B652F11C4B5-99859-00001D7251A5EEF5.png",
+      "source": "sources/sheet-040.png",
+      "sha256": "6014e7e504d4381c6c81e6f3cbf05fd8bf819dda9279fde3ce014e219cd7643c",
+      "addedAt": "2026-12-04T13:28:47+08:00",
+      "cards": [
+        "040-01",
+        "040-02",
+        "040-03",
+        "040-04",
+        "040-05",
+        "040-06"
+      ],
+      "icons": [
+        "icons/zhubao-A-1x1-33000-001.png",
+        "icons/zhanshu-A-2x2-32000-001.png",
+        "icons/gongye-A-2x1-32000-001.png",
+        "icons/zhanshu-A-1x2-32000-001.png",
+        "icons/zhanshu-A-1x2-32000-002.png",
+        "icons/zhanshu-A-1x2-32000-003.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "041",
+      "imageId": "image_picker_5201231A-E7F5-44F0-9F26-8DDE66FD7677-99859-00001D725138BEEF.png",
+      "source": "sources/sheet-041.png",
+      "sha256": "c6ea3bb2e2a543bbc9f9bc72fd229be1448232d7a7a8236620ad3f92717a4740",
+      "addedAt": "2026-12-04T13:28:47+08:00",
+      "cards": [
+        "041-01",
+        "041-02",
+        "041-03",
+        "041-04",
+        "041-05",
+        "041-06"
+      ],
+      "icons": [
+        "icons/zhanshu-A-1x1-32000-001.png",
+        "icons/zhanshu-A-1x1-32000-002.png",
+        "icons/riyong-A-3x3-29000-001.png",
+        "icons/riyong-A-2x2-29000-001.png",
+        "icons/riyong-A-1x2-29000-001.png",
+        "icons/riyong-A-1x1-29000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "042",
+      "imageId": "image_picker_28568651-AC8C-4BA9-9B4F-B6ABB68E266C-99859-00001D7347A88F65.png",
+      "source": "sources/sheet-042.png",
+      "sha256": "8f166d9e99414f9c6204db3e60da89cc2cf402b16423d4fabc948dd5c2a20c63",
+      "addedAt": "2026-12-04T13:30:41+08:00",
+      "cards": [
+        "042-01",
+        "042-02",
+        "042-03",
+        "042-04",
+        "042-05",
+        "042-06"
+      ],
+      "icons": [
+        "icons/gongye-A-2x2-28000-001.png",
+        "icons/yinxiang-A-2x1-28000-001.png",
+        "icons/yinxiang-A-1x1-28000-001.png",
+        "icons/zhubao-A-2x2-27500-001.png",
+        "icons/zhubao-A-1x1-27500-001.png",
+        "icons/zhanshu-B-2x1-27500-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "043",
+      "imageId": "image_picker_17F00C48-69F4-4F45-B637-7DFBC43C70FA-99859-00001D734818770C.png",
+      "source": "sources/sheet-043.png",
+      "sha256": "5abac4a97c8e316521dcb8311240b2b9a2dd3c863814874454f7cf7f8b9d0e91",
+      "addedAt": "2026-12-04T13:30:42+08:00",
+      "cards": [
+        "043-01",
+        "043-02",
+        "043-03",
+        "043-04",
+        "043-05",
+        "043-06"
+      ],
+      "icons": [
+        "icons/gongye-A-2x2-27000-001.png",
+        "icons/riyong-A-3x3-25000-001.png",
+        "icons/riyong-A-2x2-25000-001.png",
+        "icons/riyong-A-1x2-25000-001.png",
+        "icons/riyong-A-1x1-25000-001.png",
+        "icons/gongye-A-3x3-24000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "044",
+      "imageId": "image_picker_6D422831-F06A-4D76-8270-57932042933E-99859-00001D73488ECE4A.png",
+      "source": "sources/sheet-044.png",
+      "sha256": "04aca8321b4efd34a417a68631de491ff7bda87cc3e1e9caed9bf52a5f7ad335",
+      "addedAt": "2026-12-04T13:30:42+08:00",
+      "cards": [
+        "044-01",
+        "044-02",
+        "044-03",
+        "044-04",
+        "044-05",
+        "044-06"
+      ],
+      "icons": [
+        "icons/yinxiang-A-2x1-22500-001.png",
+        "icons/yinxiang-A-1x1-22500-001.png",
+        "icons/gongye-A-2x2-22000-001.png",
+        "icons/riyong-A-3x2-20500-001.png",
+        "icons/riyong-A-2x1-20500-001.png",
+        "icons/riyong-A-1x1-20500-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "045",
+      "imageId": "image_picker_E150005A-8729-4B79-87EA-78FE53957ABD-99859-00001D7406151229.png",
+      "source": "sources/sheet-045.png",
+      "sha256": "5e54a5c837a39d043d08bf69d5560e2da3c2c2d65b1d3799a545e6c129a15344",
+      "addedAt": "2026-12-04T13:33:35+08:00",
+      "cards": [
+        "045-01",
+        "045-02",
+        "045-03",
+        "045-04",
+        "045-05",
+        "045-06"
+      ],
+      "icons": [
+        "icons/gongye-A-2x2-20000-001.png",
+        "icons/gongye-A-2x2-20000-002.png",
+        "icons/gongye-A-2x1-20000-001.png",
+        "icons/gongye-A-2x1-20000-002.png",
+        "icons/gongye-A-1x2-20000-001.png",
+        "icons/gongye-A-1x2-20000-002.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "046",
+      "imageId": "image_picker_69753D67-5A34-48F2-A6D8-1A7E1EA84FF4-99859-00001D740520191F.png",
+      "source": "sources/sheet-046.png",
+      "sha256": "bafed386985024373342e1f9543e69af2e0824d24ac9faff1768e92decc03f3a",
+      "addedAt": "2026-12-04T13:33:35+08:00",
+      "cards": [
+        "046-01",
+        "046-02",
+        "046-03",
+        "046-04",
+        "046-05",
+        "046-06"
+      ],
+      "icons": [
+        "icons/gongye-A-1x2-20000-003.png",
+        "icons/gongye-A-1x1-20000-001.png",
+        "icons/gongye-A-2x1-18000-001.png",
+        "icons/zhanshu-B-3x2-17750-001.png",
+        "icons/zhanshu-B-2x2-17750-001.png",
+        "icons/zhanshu-B-2x1-17750-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "047",
+      "imageId": "image_picker_B2E0B6B2-48CD-47DB-8FCB-DAF3AF579297-99859-00001D740707579D.png",
+      "source": "sources/sheet-047.png",
+      "sha256": "e8964d487b9bcdc5711c58da90d452e12ac4f32de5ff4dd6ff60595e60882711",
+      "addedAt": "2026-12-04T13:34:29+08:00",
+      "cards": [
+        "047-01",
+        "047-02",
+        "047-03",
+        "047-04",
+        "047-05",
+        "047-06"
+      ],
+      "icons": [
+        "icons/zhanshu-B-2x1-17750-002.png",
+        "icons/zhanshu-B-1x2-17750-001.png",
+        "icons/zhanshu-B-1x1-17750-001.png",
+        "icons/zhanshu-B-1x1-17750-002.png",
+        "icons/zhanshu-C-1x2-16800-001.png",
+        "icons/gongye-B-2x2-12000-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "048",
+      "imageId": "image_picker_A25AF4E0-681C-472E-8EC1-140BCDEA3027-99859-00001D74D57BB7E2.png",
+      "source": "sources/sheet-048.png",
+      "sha256": "60f9045649eacaf66e0f6ce5775423de6745d6d8f9da54cde182f26da19a9a1c",
+      "addedAt": "2026-12-04T13:36:36+08:00",
+      "cards": [
+        "048-01",
+        "048-02",
+        "048-03",
+        "048-04",
+        "048-05",
+        "048-06"
+      ],
+      "icons": [
+        "icons/gongye-B-2x1-12000-001.png",
+        "icons/gongye-B-1x2-9000-001.png",
+        "icons/gongye-B-2x2-8000-001.png",
+        "icons/zhanshu-C-2x1-7500-001.png",
+        "icons/gongye-B-2x1-5000-001.png",
+        "icons/zhanshu-C-2x1-7500-002.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "049",
+      "imageId": "image_picker_99DAF9AC-03D9-4EAD-90E0-B50EAEF291BA-99859-00001D74D3F1CBD0.png",
+      "source": "sources/sheet-049.png",
+      "sha256": "6867f15d18b4aec306052915b6f55ff244b41bb80a67ea11dd49083311df8325",
+      "addedAt": "2026-12-04T13:36:37+08:00",
+      "cards": [
+        "049-01",
+        "049-02",
+        "049-03",
+        "049-04",
+        "049-05",
+        "049-06"
+      ],
+      "icons": [
+        "icons/gongye-B-2x3-3500-001.png",
+        "icons/gongye-C-2x1-3500-001.png",
+        "icons/gongye-B-2x3-3000-001.png",
+        "icons/gongye-B-1x1-3000-001.png",
+        "icons/zhubao-B-2x2-2650-001.png",
+        "icons/zhubao-B-1x2-2650-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "050",
+      "imageId": "image_picker_3BE061D5-F351-4A11-A1AE-F851E1CB386F-99859-00001D74D6FFC7A9.png",
+      "source": "sources/sheet-050.png",
+      "sha256": "9965323c71821ac7c2c56dfcb92df69d80a930de708030dde117cb181816f4a1",
+      "addedAt": "2026-12-04T13:36:37+08:00",
+      "cards": [
+        "050-01",
+        "050-02",
+        "050-03",
+        "050-04",
+        "050-05",
+        "050-06"
+      ],
+      "icons": [
+        "icons/zhubao-B-1x1-2650-001.png",
+        "icons/gongye-B-2x2-2500-001.png",
+        "icons/zhanshu-B-1x2-2500-001.png",
+        "icons/zhanshu-B-1x1-2500-001.png",
+        "icons/riyong-B-3x3-2250-001.png",
+        "icons/gongye-C-2x2-2500-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "051",
+      "imageId": "image_picker_64FB7A5F-25B7-4C11-B15A-1BBD5B29CAD4-99859-00001D75E89CC9CB.png",
+      "source": "sources/sheet-051.png",
+      "sha256": "7e1492afe0c2a2744efee2668a9bd613ad0f66e07093238b3474ddd56b6908d1",
+      "addedAt": "2026-12-04T13:38:52+08:00",
+      "cards": [
+        "051-01",
+        "051-02",
+        "051-03",
+        "051-04",
+        "051-05",
+        "051-06"
+      ],
+      "icons": [
+        "icons/riyong-B-1x2-2250-001.png",
+        "icons/riyong-B-1x1-2250-001.png",
+        "icons/zhubao-B-2x2-2200-001.png",
+        "icons/zhubao-B-2x1-2200-001.png",
+        "icons/zhubao-B-1x1-2200-001.png",
+        "icons/yinxiang-B-2x2-2050-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "052",
+      "imageId": "image_picker_74E8474F-0F88-4463-B705-A0AAA0DEDA14-99859-00001D75E9D710CC.png",
+      "source": "sources/sheet-052.png",
+      "sha256": "e6fe7f2b784878673a7a06badb734a532ec1c36e349bce790540f06687bc4dd7",
+      "addedAt": "2026-12-04T13:38:53+08:00",
+      "cards": [
+        "052-01",
+        "052-02",
+        "052-03",
+        "052-04",
+        "052-05",
+        "052-06"
+      ],
+      "icons": [
+        "icons/yinxiang-B-1x2-2050-001.png",
+        "icons/riyong-B-2x2-1950-001.png",
+        "icons/riyong-B-2x1-1950-001.png",
+        "icons/riyong-B-1x1-1950-001.png",
+        "icons/gongye-B-2x2-1800-001.png",
+        "icons/zhubao-B-2x1-1750-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "053",
+      "imageId": "image_picker_8F892E8B-2BBA-49DE-B471-46E6473F5125-99859-00001D75EB08B4B2.png",
+      "source": "sources/sheet-053.png",
+      "sha256": "eca6b988b65326ab43823e5badabcf4926290516ae3b201a45a1c1c51d7f7e57",
+      "addedAt": "2026-12-04T13:38:54+08:00",
+      "cards": [
+        "053-01",
+        "053-02",
+        "053-03",
+        "053-04",
+        "053-05",
+        "053-06"
+      ],
+      "icons": [
+        "icons/zhubao-B-1x2-1750-001.png",
+        "icons/zhubao-B-1x1-1750-001.png",
+        "icons/riyong-B-2x2-1650-001.png",
+        "icons/riyong-B-1x2-1650-001.png",
+        "icons/riyong-B-1x1-1650-001.png",
+        "icons/gongye-B-2x3-1550-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "054",
+      "imageId": "image_picker_55E5D3F2-003D-4807-9F9D-C71D03F5BEC3-99859-00001D769DF3CEEF.png",
+      "source": "sources/sheet-054.png",
+      "sha256": "702476d7cb2cc4c3e96183d6e49200d3ee8499520e673795d23ca77355a4ce6f",
+      "addedAt": "2026-12-04T13:41:07+08:00",
+      "cards": [
+        "054-01",
+        "054-02",
+        "054-03",
+        "054-04",
+        "054-05",
+        "054-06"
+      ],
+      "icons": [
+        "icons/yinxiang-B-2x2-1550-001.png",
+        "icons/gongye-B-2x2-1550-001.png",
+        "icons/gongye-B-2x1-1550-001.png",
+        "icons/yinxiang-B-1x2-1550-001.png",
+        "icons/gongye-B-1x2-1550-001.png",
+        "icons/gongye-B-1x1-1550-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "055",
+      "imageId": "image_picker_EBE6BBCD-B894-42F1-9577-0492A641450E-99859-00001D769F06BF59.png",
+      "source": "sources/sheet-055.png",
+      "sha256": "b258d4dd6031c8b3738b44ddc6bb8b8d6bc1fa6eed7fbe4d210507542fc8ba21",
+      "addedAt": "2026-12-04T13:41:08+08:00",
+      "cards": [
+        "055-01",
+        "055-02",
+        "055-03",
+        "055-04",
+        "055-05",
+        "055-06"
+      ],
+      "icons": [
+        "icons/gongye-B-1x1-1550-002.png",
+        "icons/riyong-B-3x3-1350-001.png",
+        "icons/riyong-B-2x1-1350-001.png",
+        "icons/riyong-B-1x1-1350-001.png",
+        "icons/gongye-C-1x1-1150-001.png",
+        "icons/zhubao-C-2x2-700-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "056",
+      "imageId": "image_picker_5731BFD1-27ED-4A0E-BD5B-8D1C12B36C06-99859-00001D769FFFA7E7.png",
+      "source": "sources/sheet-056.png",
+      "sha256": "c7b144e5a97b6f8934b29fdf935bec6addde7c6660967b769ec3ecb82c41ab1b",
+      "addedAt": "2026-12-04T13:41:08+08:00",
+      "cards": [
+        "056-01",
+        "056-02",
+        "056-03",
+        "056-04",
+        "056-05",
+        "056-06"
+      ],
+      "icons": [
+        "icons/zhubao-C-2x1-700-001.png",
+        "icons/zhubao-C-1x1-700-001.png",
+        "icons/zhubao-C-2x2-600-001.png",
+        "icons/zhubao-C-1x2-600-001.png",
+        "icons/zhubao-C-1x1-600-001.png",
+        "icons/yinxiang-C-3x2-500-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "057",
+      "imageId": "image_picker_AB4F1E78-6AB9-4150-B5C5-2A10A51B81B1-99859-00001D7762FEB3CE.png",
+      "source": "sources/sheet-057.png",
+      "sha256": "c56994956ca52327f95345f1614c72f42c36e734a2ae3e777a7d292b3923a095",
+      "addedAt": "2026-12-04T13:43:14+08:00",
+      "cards": [
+        "057-01",
+        "057-02",
+        "057-03",
+        "057-04",
+        "057-05",
+        "057-06"
+      ],
+      "icons": [
+        "icons/yinxiang-C-3x2-500-002.png",
+        "icons/gongye-C-3x2-500-001.png",
+        "icons/zhubao-C-2x1-500-001.png",
+        "icons/gongye-C-2x1-500-001.png",
+        "icons/zhanshu-C-2x1-500-001.png",
+        "icons/riyong-C-1x2-500-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "058",
+      "imageId": "image_picker_8A87D73E-18AF-4803-897E-C87828BD76D7-99859-00001D77619E9FB6.png",
+      "source": "sources/sheet-058.png",
+      "sha256": "7b72eacbd327c8a3a89bcec03eddbe8ccac674eb8a40ee6ab00dcd5129cdb62e",
+      "addedAt": "2026-12-04T13:43:14+08:00",
+      "cards": [
+        "058-01",
+        "058-02",
+        "058-03",
+        "058-04",
+        "058-05",
+        "058-06"
+      ],
+      "icons": [
+        "icons/zhubao-C-1x2-500-001.png",
+        "icons/zhanshu-C-1x2-500-001.png",
+        "icons/riyong-C-1x1-500-001.png",
+        "icons/zhubao-C-1x1-500-001.png",
+        "icons/gongye-C-1x1-500-001.png",
+        "icons/riyong-C-3x3-400-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "059",
+      "imageId": "image_picker_BD323C76-9F2A-4030-BF5F-D3D8F34648F2-99859-00001D7760342FBF.png",
+      "source": "sources/sheet-059.png",
+      "sha256": "a1e5fa4d3b039a2ead9b6e4c440e5311532734430550fe2ddfa2fc132ce55811",
+      "addedAt": "2026-12-04T13:43:15+08:00",
+      "cards": [
+        "059-01",
+        "059-02",
+        "059-03",
+        "059-04",
+        "059-05",
+        "059-06"
+      ],
+      "icons": [
+        "icons/riyong-C-2x1-400-001.png",
+        "icons/gongye-C-2x1-400-001.png",
+        "icons/riyong-C-1x2-400-001.png",
+        "icons/riyong-C-1x1-400-001.png",
+        "icons/riyong-C-3x3-300-001.png",
+        "icons/riyong-C-2x1-300-001.png"
+      ],
+      "complete": true
+    },
+    {
+      "sheet": "060",
+      "imageId": "image_picker_2C81F894-6480-4164-B9BB-A58656BC7C6A-99859-00001D7802FE8B04.png",
+      "source": "sources/sheet-060.png",
+      "sha256": "6fb992562a9d86c0f7aa9b831c76d16bc791bdd05ba90e56c28a899d598e937d",
+      "addedAt": "2026-12-04T13:48:52+08:00",
+      "cards": [
+        "060-01"
+      ],
+      "icons": [
+        "icons/riyong-C-1x1-300-001.png"
+      ],
+      "complete": true,
+      "note": "最后一张截图，前5张卡片与已有记录重复，仅录入底部1张新藏品",
+      "partial": true
+    }
+  ]
+}
